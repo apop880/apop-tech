@@ -4,7 +4,7 @@ Personal website rebuilt with Astro and local Markdown/data files. The site is g
 
 ## Development
 
-Requires Node.js 22.12 or later.
+The project targets Node.js 24.22.1 LTS and npm 12.2.1. `.nvmrc`, `package.json`, and `netlify.toml` pin these versions for local and Netlify builds. With nvm, run `nvm install` and `nvm use`, then install npm 12 with `npm install --global npm@12.2.1` if needed.
 
 ```sh
 npm ci

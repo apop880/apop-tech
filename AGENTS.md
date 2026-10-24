@@ -18,6 +18,7 @@
 ## Build and deployment
 
 - Run `npm ci`, `npm run check`, and `npm run build` from this directory.
+- Runtime targets are Node.js 24.22.1 LTS and npm 12.2.1 (`.nvmrc`, `package.json`, and `netlify.toml`).
 - `public/` is copied as-is to `dist/`; blog cover images in `src/` are optimized by Astro.
 - `astro.config.mjs` sets the production origin and trailing-slash policy. `@astrojs/sitemap` generates the sitemap; `public/robots.txt` points to it.
 - No `.env` or API credentials are needed. Never copy the legacy `.env` files from the sandbox into this project.
