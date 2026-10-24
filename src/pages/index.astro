@@ -36,7 +36,7 @@ const latest = posts.slice(0, 4);
       <h2>About me</h2>
       <p>My name is Alex Popoutsis, and I’ve been enthusiastic about technology for about as long as I can remember, starting with DOS on my family’s computer before I was in first grade. Since then I’ve worked on everything from building a DVR with open-source software to developing websites and supporting large production systems.</p>
       <p>I work in data integration and spend my spare time on web projects and home automation. This site brings those interests together, with notes and tutorials for people who want technology to be useful rather than complicated.</p>
-      <p><a href="/resume/">View my résumé</a> or <a href="/projects/">browse projects</a>.</p>
+      <p><a href="/resume/">View my résumé</a> or <a href="/services/">see available services</a>.</p>
       <ul class="tag-list" aria-label="Social links">
         {site.social.map((item) => <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>)}
       </ul>
@@ -44,9 +44,7 @@ const latest = posts.slice(0, 4);
     <div>
       <h2>On this site</h2>
       <ul class="quiet-links">
-        <li><a href="/smart-home/">My smart home</a><span>Devices, protocols, and the setup behind them.</span></li>
         <li><a href="/posts/smart-home-101/">Smart Home 101</a><span>A starting point for home automation.</span></li>
-        <li><a href="/projects/">Projects</a><span>Selected work in software, data, and automation.</span></li>
         <li><a href="/services/">Services</a><span>Technology help for homes and small businesses.</span></li>
       </ul>
     </div>

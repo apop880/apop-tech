@@ -308,13 +308,6 @@ button, input, select, textarea { font: inherit; }
 .skill-row dt { font-weight: 650; }
 .skill-row dd { margin: 0; color: #43565d; }
 
-.device-category { margin: 3rem 0 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.device-list { margin: 0; padding: 0; list-style: none; }
-.device-row { display: grid; grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.2fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
-.device-row h3 { margin: 0; font-size: 1.05rem; }
-.device-row p { margin: 0 0 0.25rem; font-family: var(--serif); }
-.device-protocol { color: var(--patina); font-size: 0.86rem; }
-
 .form-grid { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.9rem 1rem; max-width: 42rem; margin-top: 2rem; }
 .form-grid label { align-self: center; font-weight: 600; }
 .form-grid input, .form-grid select, .form-grid textarea { width: 100%; border: 1px solid var(--patina); border-radius: 0; padding: 0.7rem; background: var(--chalk); color: var(--ink); }
@@ -357,7 +350,7 @@ button, input, select, textarea { font: inherit; }
   .home-about { padding-left: 0; }
   .profile-image { position: static; float: right; width: 6rem; margin: 0 0 1rem 1rem; }
   .archive-aside { grid-template-columns: 1fr 1fr; }
-  .skill-row, .device-row { grid-template-columns: 1fr; gap: 0.35rem; }
+  .skill-row { grid-template-columns: 1fr; gap: 0.35rem; }
   .form-grid { grid-template-columns: 1fr; gap: 0.45rem; }
   .form-actions { grid-column: 1; margin-top: 0.4rem; }
   .footer-inner { flex-direction: column; }

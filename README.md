@@ -26,6 +26,6 @@ Netlify uses `npm run build` and publishes `dist/` (`netlify.toml`).
 - Structured page data is in `src/data/`.
 - Images are served from `public/uploads/` and `public/images/`; optimized cover copies live beside the Markdown collection in `src/content/blog/_assets/`.
 
-The first migration includes 22 published Strapi posts and one Markdown-only post. Some résumé, services, and smart-home details date to 2021–2022 and should be reviewed before production launch. The legacy source/export archive is preserved in the sibling `apop-tech-sandbox/` folder.
+The first migration includes 22 published Strapi posts and one Markdown-only post. Some résumé and services details date to 2021–2022 and should be reviewed before production launch. The legacy source/export archive is preserved in the sibling `apop-tech-sandbox/` folder.
 
 There is no runtime CMS, commenting system, or analytics. Contact forms use Netlify Forms.

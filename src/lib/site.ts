@@ -1,7 +1,7 @@
 export const site = {
   name: 'Alex Popoutsis',
   origin: 'https://apop.tech',
-  description: 'Writing and projects about software, data, and home automation.',
+  description: 'Writing about software, data, and home automation.',
   email: 'contact@apop.tech',
   social: [
     { label: 'GitHub', href: 'https://github.com/apop880' },
@@ -12,8 +12,6 @@ export const site = {
 
 export const navigation = [
   { label: 'Writing', href: '/posts/' },
-  { label: 'Smart home', href: '/smart-home/' },
-  { label: 'Projects', href: '/projects/' },
   { label: 'Résumé', href: '/resume/' },
   { label: 'Services', href: '/services/' },
   { label: 'Contact', href: '/contact/' },

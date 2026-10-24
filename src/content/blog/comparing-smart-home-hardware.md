@@ -22,7 +22,7 @@ find reliable technology. There’s nothing worse than not being able to turn on
 a light in the middle of the night because your smart home is down.
 
 
-While I’ve already mentioned that I’m partial to Home Assistant, I want you to be able to draw your own conclusions. With that in mind, read on for a breakdown of the different categories of home automation hardware, and what the options are in each category. If you want to learn about the hardware I'm using in my own home, check out my complete current setup [here.](/smart-home)
+While I’ve already mentioned that I’m partial to Home Assistant, I want you to be able to draw your own conclusions. With that in mind, read on for a breakdown of the different categories of home automation hardware, and what the options are in each category.
 
 Home Automation Hubs
 --------------------
@@ -226,7 +226,7 @@ new smart home devices, versus a corporate owned device that is not updated as
 quickly and is not as community driven.
 
 
-In addition to being free and community driven, these open source software hubs offer a great deal of flexibility. You can pick the hardware you want to run the software on, and the overhead is pretty low for a basic system. As a starting point, a [Raspberry Pi](https://www.raspberrypi.org/products/) single-board computer or an old system you have lying around will work just fine. Eventually, you may need to upgrade to a more powerful computer if you have a substantial number of devices or want to add other functionality (video recording/streaming from cameras in particular is very demanding). However, I can attest that my [current system](https://apop.tech/smart-home) ran without issue on a Raspberry Pi 3 for 18 months, before I upgraded to a more powerful server to do other things in addition to Home Assistant. [Part three of this series covers computer hardware selection for Home Assistant in more detail.](https://apop.tech/posts/picking-a-computer-for-home-assistant/)
+In addition to being free and community driven, these open source software hubs offer a great deal of flexibility. You can pick the hardware you want to run the software on, and the overhead is pretty low for a basic system. As a starting point, a [Raspberry Pi](https://www.raspberrypi.org/products/) single-board computer or an old system you have lying around will work just fine. Eventually, you may need to upgrade to a more powerful computer if you have a substantial number of devices or want to add other functionality (video recording/streaming from cameras in particular is very demanding). However, I can attest that my current system ran without issue on a Raspberry Pi 3 for 18 months, before I upgraded to a more powerful server to do other things in addition to Home Assistant. [Part three of this series covers computer hardware selection for Home Assistant in more detail.](https://apop.tech/posts/picking-a-computer-for-home-assistant/)
 
 
 There are also many options to customize your setup, both in

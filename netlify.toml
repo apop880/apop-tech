@@ -5,3 +5,23 @@
 [build.environment]
   NODE_VERSION = "24.22.1"
   NPM_VERSION = "12.2.1"
+
+[[redirects]]
+  from = "/smart-home"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/smart-home/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/projects"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/projects/*"
+  to = "/"
+  status = 301
