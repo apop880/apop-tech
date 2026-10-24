@@ -1,0 +1,138 @@
+{
+  "id": 1,
+  "published_at": "2021-05-10T04:48:06.071Z",
+  "created_at": "2021-05-10T04:19:59.943Z",
+  "updated_at": "2021-10-24T06:22:18.665Z",
+  "Education": [
+    {
+      "id": 1,
+      "Degree": "B.S. Computer Information Systems",
+      "School": "Bradley University",
+      "Location": "Peoria, IL",
+      "Year": "May 2010",
+      "Description": "- 3.51 GPA (Cum Laude)\n- Minor in Business Studies"
+    }
+  ],
+  "Skills": [
+    {
+      "id": 1,
+      "Category": "Programming Languages",
+      "Skills": "C#, Python, JavaScript, SQL, Bash Scripting, HTML/CSS, Java"
+    },
+    {
+      "id": 2,
+      "Category": "Databases",
+      "Skills": "MS SQL Server, PostgreSQL, Oracle SQL, MySQL, Vertica, Elasticsearch, Redis, Snowflake"
+    },
+    {
+      "id": 3,
+      "Category": "Web Development",
+      "Skills": "Svelte, React, jQuery, Bootstrap, Flask, NodeJS, REST APIs, GraphQL, Static Site Generation, Content Management Systems, Nginx"
+    },
+    {
+      "id": 4,
+      "Category": "Reporting",
+      "Skills": "Microsoft PowerBI, Tableau, Microsoft Excel"
+    },
+    {
+      "id": 5,
+      "Category": "Virtualization/Containers",
+      "Skills": "Proxmox, Docker, VirtualBox"
+    },
+    {
+      "id": 6,
+      "Category": "Other Software/Technologies",
+      "Skills": "Microsoft Azure, Windows, Linux/Unix, Git, Jira, MQTT, YAML"
+    },
+    {
+      "id": 7,
+      "Category": "Computer Hardware",
+      "Skills": "Building and upgrading computers, Networking hardware, Microcontrollers, Z-Wave, Zigbee"
+    },
+    {
+      "id": 8,
+      "Category": "Other Skills",
+      "Skills": "Consulting, Client Support, Project Management, Software Implementation, HL7 Integration"
+    }
+  ],
+  "Recognition": [
+    {
+      "id": 6,
+      "Award": "Trinity Commercial Data Solutions Value Award",
+      "Date": "October 2021"
+    },
+    {
+      "id": 4,
+      "Award": "Cerner Service Improvement Associate Recognition",
+      "Date": "January 2021"
+    },
+    {
+      "id": 5,
+      "Award": "Cerner Customer Service Week Award",
+      "Date": "October 2020"
+    },
+    {
+      "id": 1,
+      "Award": "Cerner Excellence Award",
+      "Date": "Q1 2019"
+    },
+    {
+      "id": 2,
+      "Award": "Multiple Cerner Support Life Saver Awards",
+      "Date": "January 2015-July 2021"
+    },
+    {
+      "id": 3,
+      "Award": "Cerner Consulting Associate Recognition",
+      "Date": "May 2014 and July 2012"
+    }
+  ],
+  "Employer": [
+    {
+      "id": 2,
+      "Name": "Trinity Life Sciences",
+      "Location": "Boston, MA",
+      "Dates": "July 2021-Present",
+      "Roles": [
+        {
+          "id": 5,
+          "Name": "Senior Data Integration Architect",
+          "Dates": "July 2021-Present",
+          "Description": "- Develop REST APIs in C# and deploy to Microsoft Azure\n- Create ETL and Master Data Management processes using SQL Server Integration Services, T-SQL stored procedures, and PowerShell to transform, standardize, and transport data from a variety of database, flat file, or REST API sources"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "Name": "Cerner Corporation",
+      "Location": "Kansas City, MO",
+      "Dates": "September 2010-July 2021",
+      "Roles": [
+        {
+          "id": 1,
+          "Name": "Senior Support Integration Architect, Service Improvement",
+          "Dates": "August 2019-July 2021",
+          "Description": "- Developed and maintained internal web portal for standardizing data and task management\n- Led effort to modernize reporting strategy using Python and Microsoft Power BI, by creating ETL pipelines to take data from multiple SQL and NoSQL databases and aggregate it into actionable data and visualizations\n- Developed software to eliminate redundant or repetitive tasks across the organization, creating annualized time savings of over 2000 employee hours\n- Created and refined performance of SQL audits to measure client system performance, identify potential issues, and automate resolution across hundreds of client installations"
+        },
+        {
+          "id": 2,
+          "Name": "Senior Support Integration Architect, Client Operations",
+          "Dates": "January 2015-August 2019",
+          "Description": "- Monitored stability and performance for a large client with over 60 live facilities and eight production environments\n- Managed technical strategy, including coordination of project, maintenance, and software upgrade timetables\n- Developed software solutions using Python, SQL, and shell scripts to proactively or more quickly address potential issues\n- Resolved complex escalated client issues"
+        },
+        {
+          "id": 3,
+          "Name": "Consulting Integration Architect",
+          "Dates": "January 2014-January 2015",
+          "Description": "- Directed technical implementation plan for multiple facility implementations, coordinating timing and strategy between Cerner, the hospital, and numerous integrated third-party vendors\n- Oversaw the creation of Integration Test plans, and validated the accuracy and completeness of plans\n- Managed project infrastructure strategy and code installation strategy for one production environment and three non-production environments, with multiple overlapping projects\n- Provided technical leadership for demos at client and Integration Testing events \n"
+        },
+        {
+          "id": 4,
+          "Name": "Delivery Consultant",
+          "Dates": "September 2010-January 2014",
+          "Description": "- Primary owner of pharmacy solution build for over 10 facilities within two large health systems\n- Supported Cerner Millennium implementations for over 40 inpatient facilities\n- Developed software to automate complex, repetitive build processes in SQL and to audit build quality"
+        }
+      ]
+    }
+  ]
+}

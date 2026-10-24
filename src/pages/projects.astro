@@ -1,0 +1,26 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { markdownToHtml } from '../lib/markdown';
+import projectsData from '../data/projects.json';
+
+const projects = await Promise.all((projectsData.Project ?? []).map(async (project) => ({
+  ...project,
+  descriptionHtml: await markdownToHtml(project.Description),
+})));
+---
+
+<BaseLayout title="Projects" description="Selected projects in software, data, and home automation.">
+  <div class="container">
+    <PageHeading title="Projects" description="A selection of projects and technical work." />
+    <div class="reading-column">
+      {projects.map((project) => (
+        <article class="project-entry">
+          <h2>{project.Name}</h2>
+          <p class="project-meta">{project.Dates} <span aria-hidden="true">·</span> {project.Technologies}</p>
+          <div class="prose-copy" set:html={project.descriptionHtml} />
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

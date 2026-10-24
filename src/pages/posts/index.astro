@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import PageHeading from '../../components/PageHeading.astro';
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { monthGroups, postsPerPage, sortPosts } from '../../lib/content';
+import tags from '../../data/tags.json';
+
+const posts = sortPosts(await getCollection('blog'));
+const visible = posts.slice(0, postsPerPage);
+const pageCount = Math.ceil(posts.length / postsPerPage);
+const topicTags = [...tags].sort((a, b) => a.name.localeCompare(b.name));
+const months = monthGroups(posts);
+---
+
+<BaseLayout title="Writing" description="Notes on software, data engineering, and home automation.">
+  <div class="container">
+    <PageHeading title="Writing" description="Notes from building software, working with data, and making a home a little smarter." />
+    <div class="archive-layout">
+      <div>
+        <PostList posts={visible} />
+        {pageCount > 1 && <nav class="pagination" aria-label="Post pages"><span></span><a href="/posts/1/">Older posts</a></nav>}
+      </div>
+      <aside class="archive-aside">
+        <section>
+          <h2>Topics</h2>
+          <ul>{topicTags.map((tag) => <li><a href={`/posts/${tag.slug}/`}>{tag.name}</a></li>)}</ul>
+        </section>
+        <section>
+          <h2>By month</h2>
+          <ul>{months.map((month) => <li><a href={`/posts/${month.key}/`}>{month.label}</a></li>)}</ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

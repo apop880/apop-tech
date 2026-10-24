@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import PostList from '../components/PostList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sortPosts } from '../lib/content';
+import { site } from '../lib/site';
+
+const posts = sortPosts(await getCollection('blog'));
+const latest = posts.slice(0, 4);
+---
+
+<BaseLayout title={site.name} description={site.description}>
+  <section class="home-hero container">
+    <div>
+      <p class="eyebrow">Personal site · Kansas City</p>
+      <h1>Hello, I’m Alex.</h1>
+      <p>A software developer working across web development, data engineering, and home automation. I also appreciate a well-timed dad joke.</p>
+    </div>
+    <aside class="home-hero-aside" aria-label="About this site">
+      <p>This is my notebook for practical technology: what I build, what I learn, and the systems that make a home a little more useful.</p>
+      <p><a href="/contact/">Get in touch</a> about a project or just say hello.</p>
+    </aside>
+  </section>
+
+  <section class="container" aria-labelledby="latest-heading">
+    <div class="section-heading">
+      <h2 id="latest-heading">Recent writing</h2>
+      <a href="/posts/">All posts</a>
+    </div>
+    <PostList posts={latest} />
+  </section>
+
+  <section class="home-sections container">
+    <div class="home-about">
+      <img class="profile-image" src="/images/alex2.jpg" alt="Alex Popoutsis" loading="lazy" />
+      <h2>About me</h2>
+      <p>My name is Alex Popoutsis, and I’ve been enthusiastic about technology for about as long as I can remember, starting with DOS on my family’s computer before I was in first grade. Since then I’ve worked on everything from building a DVR with open-source software to developing websites and supporting large production systems.</p>
+      <p>I work in data integration and spend my spare time on web projects and home automation. This site brings those interests together, with notes and tutorials for people who want technology to be useful rather than complicated.</p>
+      <p><a href="/resume/">View my résumé</a> or <a href="/projects/">browse projects</a>.</p>
+      <ul class="tag-list" aria-label="Social links">
+        {site.social.map((item) => <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>On this site</h2>
+      <ul class="quiet-links">
+        <li><a href="/smart-home/">My smart home</a><span>Devices, protocols, and the setup behind them.</span></li>
+        <li><a href="/posts/smart-home-101/">Smart Home 101</a><span>A starting point for home automation.</span></li>
+        <li><a href="/projects/">Projects</a><span>Selected work in software, data, and automation.</span></li>
+        <li><a href="/services/">Services</a><span>Technology help for homes and small businesses.</span></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { markdownToHtml } from '../lib/markdown';
+import servicesData from '../data/services.json';
+
+const intro = await markdownToHtml(servicesData.Intro);
+const services = await Promise.all((servicesData.Service ?? []).map(async (service) => ({
+  ...service,
+  descriptionHtml: await markdownToHtml(service.Description),
+})));
+---
+
+<BaseLayout title="Services" description="Technology services for homes and small businesses.">
+  <div class="container">
+    <PageHeading title="Services" description="Practical help with websites, data, and home technology." />
+    <div class="reading-column prose-copy" set:html={intro} />
+    <div class="reading-column">
+      {services.map((service) => (
+        <article class="service-entry">
+          <h2>{service.Name}</h2>
+          <div class="prose-copy" set:html={service.descriptionHtml} />
+        </article>
+      ))}
+      <section class="section-rule" aria-labelledby="services-contact">
+        <h2 id="services-contact">Talk about a project</h2>
+        <p>Tell me what you need and I’ll get back to you.</p>
+        <form class="form-grid" name="services" method="POST" action="/success/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="services" />
+          <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
+          <label for="service-name">Your name</label><input id="service-name" name="name" autocomplete="name" required />
+          <label for="service-email">Your email</label><input id="service-email" name="email" type="email" autocomplete="email" required />
+          <label for="service-interest">Area of interest</label>
+          <select id="service-interest" name="service">
+            <option>Home or business automation</option>
+            <option>Web design and development</option>
+            <option>Networking and computer support</option>
+            <option>Something else</option>
+          </select>
+          <label for="service-message">A few details</label><textarea id="service-message" name="message" required></textarea>
+          <div class="form-actions"><button class="button" type="submit">Send inquiry</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

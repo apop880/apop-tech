@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "Home Automation",
+    "slug": "home-automation",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 2,
+    "name": "General",
+    "slug": "general",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 3,
+    "name": "Home Assistant",
+    "slug": "home-assistant",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 4,
+    "name": "Web Development",
+    "slug": "web-development",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 5,
+    "name": "Smart Home 101",
+    "slug": "smart-home-101",
+    "title": "Smart Home 101",
+    "subtitle": "New to home automation? You've come to the right place.",
+    "singlePage": true
+  },
+  {
+    "id": 6,
+    "name": "Hardware",
+    "slug": "hardware",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 7,
+    "name": "Deals",
+    "slug": "deals",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 8,
+    "name": "LED Lighting",
+    "slug": "led-lighting",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 9,
+    "name": "DIY",
+    "slug": "diy",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 10,
+    "name": "Elder.js",
+    "slug": "elder-js",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 11,
+    "name": "Social Media",
+    "slug": "social-media",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 12,
+    "name": "Programming",
+    "slug": "programming",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 13,
+    "name": "Open Source",
+    "slug": "open-source",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 14,
+    "name": "SQL Server",
+    "slug": "sql-server",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  },
+  {
+    "id": 15,
+    "name": "Data Engineering",
+    "slug": "data-engineering",
+    "title": null,
+    "subtitle": null,
+    "singlePage": false
+  }
+]

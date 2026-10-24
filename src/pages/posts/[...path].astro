@@ -1,0 +1,162 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import PageHeading from '../../components/PageHeading.astro';
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, monthGroups, postsPerPage, sortPosts, tagName, tagIsSinglePage, type BlogPost } from '../../lib/content';
+import tags from '../../data/tags.json';
+import legacyTagPageCounts from '../../data/legacy-tag-page-counts.json';
+
+export async function getStaticPaths() {
+  const posts = sortPosts(await getCollection('blog'));
+  const paths: Array<{ params: { path: string }; props: Record<string, any> }> = [];
+  const seen = new Set();
+  const add = (path: string, props: Record<string, any>) => {
+    if (seen.has(path)) throw new Error(`Two content routes resolve to /posts/${path}/`);
+    seen.add(path);
+    paths.push({ params: { path }, props });
+  };
+
+  for (const post of posts) add(post.id, { kind: 'post', post });
+
+  for (let page = 1; page < Math.ceil(posts.length / postsPerPage); page++) {
+    add(String(page), {
+      kind: 'archive',
+      title: 'Writing',
+      posts: posts.slice(page * postsPerPage, (page + 1) * postsPerPage),
+      previous: page > 1 ? `/posts/${page - 1}/` : '/posts/',
+      next: page + 1 < Math.ceil(posts.length / postsPerPage) ? `/posts/${page + 1}/` : undefined,
+    });
+  }
+
+  for (const tag of tags) {
+    const slug = tag.slug;
+    const tagged = posts.filter((post) => post.data.tags.includes(slug));
+    const single = tagIsSinglePage(slug);
+    const currentPageCount = single ? 1 : Math.ceil(tagged.length / postsPerPage);
+    const legacyPageCount = (legacyTagPageCounts as Record<string, number>)[slug] ?? 0;
+    const pageCount = Math.max(currentPageCount, legacyPageCount, 1);
+    add(slug, { kind: 'tag', title: `Posts tagged ${tagName(slug)}`, slug, posts: tagged.slice(0, postsPerPage), page: 0, pageCount });
+    for (let page = 1; page < pageCount; page++) {
+      add(`${slug}/${page}`, {
+        kind: 'tag',
+        title: `Posts tagged ${tagName(slug)}`,
+        slug,
+        posts: tagged.slice(page * postsPerPage, (page + 1) * postsPerPage),
+        page,
+        pageCount,
+      });
+    }
+  }
+
+  for (const month of monthGroups(posts)) {
+    const [year, monthNumber] = month.key.split('/');
+    const archived = posts.filter((post) => `${post.data.pubDate.getUTCFullYear()}/${post.data.pubDate.getUTCMonth() + 1}` === month.key);
+    const pageCount = Math.ceil(archived.length / postsPerPage);
+    add(month.key, { kind: 'month', title: `Posts from ${month.label}`, key: month.key, posts: archived.slice(0, postsPerPage), page: 0, pageCount });
+    for (let page = 1; page < pageCount; page++) {
+      add(`${year}/${monthNumber}/${page}`, {
+        kind: 'month',
+        title: `Posts from ${month.label}`,
+        key: month.key,
+        posts: archived.slice(page * postsPerPage, (page + 1) * postsPerPage),
+        page,
+        pageCount,
+      });
+    }
+  }
+
+  return paths;
+}
+
+const route = Astro.props as Record<string, any>;
+const allPosts = sortPosts(await getCollection('blog'));
+const usedTags = [...tags].sort((a, b) => a.name.localeCompare(b.name));
+const archiveMonths = monthGroups(allPosts);
+let Content: any;
+let related: BlogPost[] = [];
+if (route.kind === 'post') {
+  ({ Content } = await render(route.post));
+  related = allPosts
+    .filter((candidate) => candidate.id !== route.post.id && candidate.data.tags.some((tag) => route.post.data.tags.includes(tag)))
+    .slice(0, 3);
+}
+
+const isPost = route.kind === 'post';
+const post = isPost ? route.post : undefined;
+const activePage = (route.page ?? 0) + 1;
+const next = route.kind === 'archive'
+  ? route.next
+  : activePage < route.pageCount
+    ? route.kind === 'tag'
+      ? `/posts/${route.slug}/${activePage}/`
+      : `/posts/${route.key}/${activePage}/`
+    : undefined;
+const previous = route.page > 0
+  ? route.kind === 'tag'
+    ? route.page === 1 ? `/posts/${route.slug}/` : `/posts/${route.slug}/${route.page - 1}/`
+    : route.page === 1 ? `/posts/${route.key}/` : `/posts/${route.key}/${route.page - 1}/`
+  : undefined;
+---
+
+{isPost && post ? (
+  <BaseLayout title={post.data.title} description={post.data.description} canonical={post.data.canonicalURL} type="article" image={post.data.coverUrl}>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow">Field notes</p>
+        <h1>{post.data.title}</h1>
+        <p class="article-deck">{post.data.description}</p>
+        <div class="article-meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          {post.data.updatedDate && <span>Updated {formatDate(post.data.updatedDate)}</span>}
+        </div>
+        {post.data.tags.length > 0 && (
+          <ul class="tag-list" aria-label="Post topics">
+            {post.data.tags.map((slug: string) => <li><a href={`/posts/${slug}/`}>{tagName(slug)}</a></li>)}
+          </ul>
+        )}
+      </header>
+      {post.data.cover && !post.data.hideCover && <Image class="article-cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(min-width: 72rem) 58rem, 100vw" loading="eager" />}
+      <div class="prose"><Content /></div>
+      {related.length > 0 && (
+        <section class="reading-column article-end" aria-labelledby="related-heading">
+          <div>
+            <h2 id="related-heading">Related writing</h2>
+            <ul class="quiet-links">
+              {related.map((item) => <li><a href={`/posts/${item.id}/`}>{item.data.title}</a><span>{formatDate(item.data.pubDate, { year: undefined })}</span></li>)}
+            </ul>
+          </div>
+          <a href="/posts/">All posts</a>
+        </section>
+      )}
+    </article>
+  </BaseLayout>
+) : (
+  <BaseLayout title={route.title} description={route.title}>
+    <div class="container">
+      <PageHeading title={route.title} />
+      <div class="archive-layout">
+        <div>
+          <PostList posts={route.posts} />
+          {(previous || next) && (
+            <nav class="pagination" aria-label="Archive pages">
+              {previous ? <a href={previous}>Newer posts</a> : <span></span>}
+              {next && <a href={next}>Older posts</a>}
+            </nav>
+          )}
+        </div>
+        <aside class="archive-aside">
+          <section>
+            <h2>Topics</h2>
+            <ul>{usedTags.map((tag) => <li><a href={`/posts/${tag.slug}/`}>{tag.name}</a></li>)}</ul>
+          </section>
+          <section>
+            <h2>Archive</h2>
+            <ul>{archiveMonths.map((month) => <li><a href={`/posts/${month.key}/`}>{month.label}</a></li>)}</ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </BaseLayout>
+)}

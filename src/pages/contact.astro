@@ -1,0 +1,22 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+---
+
+<BaseLayout title="Contact" description="Contact Alex Popoutsis about a project or question.">
+  <div class="container">
+    <PageHeading title="Contact" description="Have a question or a project in mind? Send a note." />
+    <div class="reading-column">
+      <p>You can reach me at <a href={`mailto:${site.email}`}>{site.email}</a> or use the form below.</p>
+      <form class="form-grid" name="contact" method="POST" action="/success/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
+        <label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" required />
+        <label for="contact-email">Your email</label><input id="contact-email" name="email" type="email" autocomplete="email" required />
+        <label for="contact-message">Message</label><textarea id="contact-message" name="message" required></textarea>
+        <div class="form-actions"><button class="button" type="submit">Send message</button></div>
+      </form>
+    </div>
+  </div>
+</BaseLayout>
