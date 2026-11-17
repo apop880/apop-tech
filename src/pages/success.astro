@@ -1,12 +1,13 @@
 ---
+import PageHeading from '../components/PageHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Message sent" description="Your message has been received.">
-  <section class="container reading-column">
-    <p class="eyebrow">Contact</p>
-    <h1>Thanks for reaching out.</h1>
-    <p>Your message has been sent. I’ll be in touch soon.</p>
-    <p><a href="/">Back to the home page</a></p>
-  </section>
+  <PageHeading title="Thanks for reaching out." description="Your message has been sent. I’ll be in touch soon." />
+  <div class="page-content">
+    <div class="wrap">
+      <p class="page-actions"><a href="/">Back to the home page</a></p>
+    </div>
+  </div>
 </BaseLayout>

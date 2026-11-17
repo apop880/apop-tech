@@ -6,7 +6,7 @@ export const site = {
   social: [
     { label: 'GitHub', href: 'https://github.com/apop880' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/apopoutsis' },
-    { label: 'Twitter', href: 'https://twitter.com/apopoutsis' },
+    { label: 'X (Twitter)', href: 'https://x.com/apopoutsis' },
   ],
 };
 

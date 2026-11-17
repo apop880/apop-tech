@@ -1,14 +1,32 @@
 ---
-import { site } from '../lib/site';
+import { getCollection } from 'astro:content';
+import { navigation, site } from '../lib/site';
+
+const posts = await getCollection('blog');
+const firstYear = Math.min(...posts.map((post) => post.data.pubDate.getUTCFullYear()));
 const year = new Date().getFullYear();
+const years = Number.isFinite(firstYear) && firstYear < year ? `${firstYear}–${year}` : `${year}`;
 ---
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <p>Alex Popoutsis <span>·</span> {year}</p>
-    <nav aria-label="Social links">
-      {site.social.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>)}
-      <a href={`mailto:${site.email}`}>Email</a>
-    </nav>
+    <div class="footer-grid">
+      <div class="footer-id">
+        <a class="footer-name" href="/">{site.name}</a>
+        <p class="footer-note">{site.description}</p>
+      </div>
+      <nav class="footer-links" aria-label="Site">
+        <ul>
+          {navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="footer-links">
+        <ul aria-label="Elsewhere">
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          {site.social.map((item) => <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">© {years} {site.name}</p>
   </div>
 </footer>

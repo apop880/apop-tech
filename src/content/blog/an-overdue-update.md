@@ -12,7 +12,7 @@ hideCover: false
 
 Time sure flies when you have a one year old at home. Blink, and suddenly your blog hasn't been updated in nearly six months. I finally have a long-overdue post to share with you and give some updates on what's been going on over the last few months, and where things are headed in the year to come.
 
-### Explaining the Lack of Updates
+## Explaining the Lack of Updates
 
 It certainly isn't a lack of ideas that has kept me from getting blog updates posted. On the contrary, I have a list that's a mile long of posts that are waiting to be written. However, there are a few things that have kept me from doing that.
 
@@ -20,7 +20,7 @@ Aside from the busyness that comes from having a baby, there were a couple other
 
 Shortly after re-launching this site in June on the WordPress platform, I also started finding out more about Static Site Generators, a releatively recent trend in web development. The more I found out about these tools, the more I felt like they were something I wanted to explore further. However, I didn't have the time at that moment to sink my teeth into such a project. At the same time, I didn't want to keep writing additional blog posts in WordPress, because that would give myself additional work later to migrate those posts over.
 
-### Static Site Generators? Tell Me More!
+## Static Site Generators? Tell Me More!
 
 If you're not interested in web development, feel free to skip down to the next section. If you are interested, though, here's a little more about the changes to this website. I plan to elaborate on some of this more in some future web development oriented blog posts.
 
@@ -34,7 +34,7 @@ There are a number of Static Site Generators. While they are all fairly similar,
 
 I look forward to delving into this topic more this year, but suffice it to say, things are much different under the hood for this website. Combining an SSG with a simpler but professional site design has greatly reduced page load times and should hopefully improve your experience as a visitor.
 
-### What's New with My Smart Home?
+## What's New with My Smart Home?
 
 Enough about the website architecture changes, let's get to the good stuff. While progress hasn't been quite as rapid, I've continued making improvements to my smart home over the past few months. Overall, things are as stable as they've ever been. All of my main automations are working very well, so I've mostly been focused on additional, more minor enhancements. However, there's been plenty to keep me busy, and plenty worth talking about. Here's a sampling of what I've been working on lately, which I'll expand on in future posts:
 

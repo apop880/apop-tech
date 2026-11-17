@@ -82,4 +82,4 @@ There's a whole bunch more products in this category, many of which are cheaply 
 
 Unfortunately, products like these give smart tech a bad name. There are so many great products out there, but these products try to capitalize on the market growth to make a quick buck, and it really waters down the market. As you are looking for devices, do your research and ask yourself if the device you are looking at will serve a useful purpose. Read reviews and use resources like the Home Assistant [forum](https://community.home-assistant.io/) and [subreddit](https://www.reddit.com/r/homeassistant/) to see what products others recommend, and you'll be just fine.
 
-Any other particularly egregious "smart" devices you've seen in the wild? Let me know in the comments below.
+Any other particularly egregious "smart" devices you've seen in the wild? [Let me know](/contact/).

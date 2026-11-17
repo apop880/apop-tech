@@ -204,10 +204,10 @@ owl_lamp:
   class: OwlLamp
 ```
 
-If you have any questions about the code, feel free to comment below.
+If you have any questions about the code, feel free to [get in touch](/contact/).
 
 ## More Resources
 
-Hopefully this helps to get you started. If you run into any trouble, feel free to chime in with a comment below and I'll be glad to try and help you work through it. And if you create something with WLED as well using this guide, be sure to share it in the comments as well!
+Hopefully this helps to get you started. If you run into any trouble, feel free to [get in touch](/contact/) and I'll be glad to try and help you work through it. And if you create something with WLED as well using this guide, I'd love to see it!
 
 There are a lot of other great resources out there for getting started with WLED. You can check out their main wiki <a href="https://github.com/Aircoookie/WLED/wiki" target="_blank" rel="noopener noreferrer">here</a>. There's much more to learn about WLED there, as I cannot possibly cover everything in this one blog post. The <a href="https://github.com/Aircoookie/WLED/issues" target="_blank" rel="noopener noreferrer">issues section</a> on their GitHub page is also very active, and a good place to either ask questions or see if someone else has had a similar question that's already been answered. They also have a <a href="https://discord.gg/KuqP7NE" target="_blank" rel="noopener noreferrer">Discord server</a> and a <a href="https://www.reddit.com/r/WLED/" target="_blank" rel="noopener noreferrer">subreddit</a>.

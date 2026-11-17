@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-16T23:39:51-06:00",
+  "title": "Design System: apop.tech",
+  "extensions": {
+    "colorMeta": {
+      "harbor-ink": {
+        "role": "primary",
+        "displayName": "Harbor Ink",
+        "canonical": "oklch(31.2% 0.055 241.5)",
+        "tonalRamp": [
+          "#050c12",
+          "#1a2b37",
+          "#314b5e",
+          "#4c6d86",
+          "#7091aa",
+          "#9cb5c8",
+          "#c6d7e4",
+          "#e5f0f9"
+        ]
+      },
+      "warm-chalk": {
+        "role": "neutral",
+        "displayName": "Warm Chalk",
+        "canonical": "oklch(95.2% 0.015 90.2)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#2a2924",
+          "#4a4840",
+          "#6c695f",
+          "#8f8c82",
+          "#b4b1a9",
+          "#d6d4cf",
+          "#f0eeeb"
+        ]
+      },
+      "brick": {
+        "role": "secondary",
+        "displayName": "Brick",
+        "canonical": "oklch(51.4% 0.152 32.7)",
+        "tonalRamp": [
+          "#1b0301",
+          "#4c1207",
+          "#7e2413",
+          "#af3e29",
+          "#d66650",
+          "#ed9785",
+          "#ffc3b6",
+          "#ffe4da"
+        ]
+      },
+      "signal-wheat": {
+        "role": "tertiary",
+        "displayName": "Signal Wheat",
+        "canonical": "oklch(76.3% 0.144 81.2)",
+        "tonalRamp": [
+          "#140800",
+          "#3d2200",
+          "#683d00",
+          "#925d00",
+          "#b68100",
+          "#d2aa62",
+          "#ecd0a1",
+          "#feeccd"
+        ]
+      },
+      "press-ink": {
+        "role": "neutral",
+        "displayName": "Press Ink",
+        "canonical": "oklch(20.5% 0.020 248.8)",
+        "tonalRamp": [
+          "#090b0e",
+          "#25292f",
+          "#414951",
+          "#606a74",
+          "#838d98",
+          "#aab2ba",
+          "#cfd5da",
+          "#ebeff3"
+        ]
+      },
+      "field-gray": {
+        "role": "neutral",
+        "displayName": "Field Gray",
+        "canonical": "oklch(49.2% 0.007 137.8)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#282927",
+          "#464845",
+          "#676a66",
+          "#8a8d89",
+          "#afb2af",
+          "#d3d5d2",
+          "#eeefed"
+        ]
+      },
+      "body-gray": {
+        "role": "neutral",
+        "displayName": "Body Gray",
+        "canonical": "oklch(45.0% 0.010 196.8)",
+        "tonalRamp": [
+          "#0a0c0c",
+          "#262a2a",
+          "#434949",
+          "#636b6b",
+          "#868e8e",
+          "#acb2b2",
+          "#d1d5d5",
+          "#ecefef"
+        ]
+      },
+      "rule-tan": {
+        "role": "neutral",
+        "displayName": "Rule Tan",
+        "canonical": "oklch(83.1% 0.024 88.3)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#2c2921",
+          "#4c473b",
+          "#6f6859",
+          "#928c7c",
+          "#b6b1a5",
+          "#d7d4cc",
+          "#f0eee9"
+        ]
+      },
+      "chalk-soft": {
+        "role": "neutral",
+        "displayName": "Chalk Soft",
+        "canonical": "oklch(90.8% 0.024 85.8)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#2c2821",
+          "#4d473b",
+          "#6f6859",
+          "#938b7c",
+          "#b6b1a5",
+          "#d8d4cc",
+          "#f1eee9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home masthead headline only, two lines on desktop."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page and article bands, the newest log entry, the about headline, section heads."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Post titles in the home log and archive, employer and service names, related links."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Article prose at a 42rem measure; secondary serif copy capped at 38rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase archive-aside headings and form labels. Never an eyebrow above a heading."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks and inline code only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "registration-block",
+        "value": "0.8rem 0.8rem 0 var(--wheat)",
+        "purpose": "Article covers and other large images."
+      },
+      {
+        "name": "menu-block",
+        "value": "0.5rem 0.5rem 0 var(--wheat)",
+        "purpose": "The mobile navigation panel."
+      },
+      {
+        "name": "portrait-block",
+        "value": "pseudo-element translate(0.6rem, 0.6rem) in var(--wheat)",
+        "purpose": "The home portrait frame."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-collapse",
+        "value": "900px"
+      },
+      {
+        "name": "archive-collapse",
+        "value": "850px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "720px"
+      },
+      {
+        "name": "narrow",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Square harbor submit button; flips to brick on hover.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Send inquiry</button>",
+      "css": ".ds-btn-primary { border: 0; padding: 0.85rem 1.2rem; background: var(--harbor, #14344a); color: var(--chalk, #f3efe4); font-family: var(--sans, Arial, sans-serif); font-size: 0.88rem; font-weight: 650; line-height: 1.2; border-radius: 0; cursor: pointer; } .ds-btn-primary:hover { background: var(--brick, #ad3c27); color: var(--chalk, #f3efe4); } .ds-btn-primary:focus-visible { outline: 3px solid var(--brick, #ad3c27); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pagination Link",
+      "kind": "button",
+      "refersTo": "pagination-link",
+      "description": "Square archive paging control; brick on hover.",
+      "html": "<a class=\"ds-pagination\" href=\"#\">Older posts</a>",
+      "css": ".ds-pagination { display: inline-block; padding: 0.7rem 1.1rem; background: var(--harbor, #14344a); color: var(--chalk, #f3efe4); font-family: var(--sans, Arial, sans-serif); font-size: 0.82rem; font-weight: 600; text-decoration: none; border-radius: 0; } .ds-pagination:hover { background: var(--brick, #ad3c27); color: var(--chalk, #f3efe4); } .ds-pagination:focus-visible { outline: 3px solid var(--brick, #ad3c27); outline-offset: 3px; }"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "form-input",
+      "description": "Square 2px harbor field with an uppercase label packed tight above it.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-field-input\">Your name</label><input class=\"ds-input\" id=\"ds-field-input\" type=\"text\" placeholder=\"Alex Popoutsis\" /></div>",
+      "css": ".ds-field { display: grid; gap: 0.35rem; max-width: 26rem; } .ds-field-label { color: var(--harbor, #14344a); font-family: var(--sans, Arial, sans-serif); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; } .ds-input { width: 100%; border: 2px solid var(--harbor, #14344a); border-radius: 0; padding: 0.7rem 0.8rem; background: var(--chalk, #f3efe4); color: var(--ink, #101820); font-family: var(--sans, Arial, sans-serif); font-size: 1rem; } .ds-input:focus-visible { outline: 3px solid var(--brick, #ad3c27); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Harbor bar with chalk wordmark and links; current page is wheat with a thick underline.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-wordmark\">Alex Popoutsis</span><nav class=\"ds-nav\"><a href=\"#\">Writing</a><a href=\"#\">Résumé</a><a class=\"ds-nav-current\" href=\"#\" aria-current=\"page\">Services</a><a href=\"#\">Contact</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 0 1.5rem; min-height: 5.2rem; background: var(--harbor, #14344a); color: var(--chalk, #f3efe4); border-bottom: 1px solid rgba(243, 239, 228, 0.28); } .ds-wordmark { font-family: var(--sans, Arial, sans-serif); font-size: 1.05rem; font-weight: 750; letter-spacing: -0.025em; color: var(--chalk, #f3efe4); } .ds-nav { display: flex; align-items: center; gap: 1.6rem; } .ds-nav a { color: var(--chalk, #f3efe4); font-family: var(--sans, Arial, sans-serif); font-size: 0.82rem; font-weight: 500; text-decoration: none; } .ds-nav a:hover { color: var(--wheat, #e0a72e); } .ds-nav a:focus-visible { outline: 3px solid var(--wheat, #e0a72e); outline-offset: 3px; } .ds-nav .ds-nav-current { color: var(--wheat, #e0a72e); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.32em; }"
+    },
+    {
+      "name": "Topic Tag List",
+      "kind": "chip",
+      "description": "Tags as small brick text links in a wrapped list, never filled chips.",
+      "html": "<ul class=\"ds-tags\"><li><a href=\"#\">home automation</a></li><li><a href=\"#\">data</a></li><li><a href=\"#\">svelte</a></li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 0.45rem 0.9rem; margin: 0; padding: 0; list-style: none; } .ds-tags a { color: var(--brick, #ad3c27); font-family: var(--sans, Arial, sans-serif); font-size: 0.72rem; font-weight: 500; text-decoration: none; } .ds-tags a:hover { text-decoration: underline; } .ds-tags a:focus-visible { outline: 3px solid var(--brick, #ad3c27); outline-offset: 3px; }"
+    },
+    {
+      "name": "Post Row",
+      "kind": "card",
+      "description": "A ruled archive row: fixed date column, summary, and a square thumbnail.",
+      "html": "<ol class=\"ds-post-list\"><li class=\"ds-post-row\"><div class=\"ds-post-date\"><span class=\"ds-post-year\">2022</span><time>14 Mar</time></div><div class=\"ds-post-summary\"><h2><a href=\"#\">A brief history of my smart home</a></h2><p>What started as a few smart bulbs became a house that runs itself.</p></div><a class=\"ds-post-thumb\" href=\"#\"><svg viewBox=\"0 0 120 84\" role=\"img\" aria-label=\"\"><rect width=\"120\" height=\"84\" fill=\"#dcd3bf\"/><rect x=\"18\" y=\"22\" width=\"84\" height=\"40\" fill=\"#14344a\"/></svg></a></li></ol>",
+      "css": ".ds-post-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--harbor, #14344a); } .ds-post-row { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) 7.5rem; align-items: start; gap: 1.25rem; padding: 1.35rem 0; border-bottom: 1px solid var(--rule, #cec7b6); } .ds-post-date { display: grid; gap: 0.1rem; color: var(--muted, #5f625e); font-family: var(--sans, Arial, sans-serif); font-size: 0.8rem; line-height: 1.35; font-variant-numeric: tabular-nums; } .ds-post-year { color: var(--brick, #ad3c27); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; } .ds-post-summary h2 { margin: 0 0 0.45rem; font-family: var(--sans, Arial, sans-serif); font-size: 1.4rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; } .ds-post-summary h2 a { color: var(--harbor, #14344a); text-decoration: none; } .ds-post-summary h2 a:hover { color: var(--brick, #ad3c27); } .ds-post-summary p { margin: 0; max-width: 48rem; color: var(--body, #4f5757); font-family: var(--serif, Georgia, serif); font-size: 1rem; line-height: 1.55; } .ds-post-thumb { display: block; align-self: center; overflow: hidden; border: 1px solid var(--harbor, #14344a); background: #dcd3bf; } .ds-post-thumb svg { display: block; width: 7.5rem; height: 5.2rem; }"
+    },
+    {
+      "name": "Registration Cover",
+      "kind": "custom",
+      "description": "Article cover image capped at 52rem × 21rem with a 1px harbor border and 0.8rem wheat registration block.",
+      "html": "<div class=\"ds-cover\"><svg viewBox=\"0 0 600 360\" role=\"img\" aria-label=\"Cover placeholder\"><rect width=\"600\" height=\"360\" fill=\"#14344a\"/><rect x=\"60\" y=\"60\" width=\"480\" height=\"240\" fill=\"#314b5e\"/></svg></div>",
+      "css": ".ds-cover { width: min(100%, 60rem); max-height: 36rem; margin: 0 auto; border: 1px solid var(--harbor, #14344a); box-shadow: 0.8rem 0.8rem 0 var(--wheat, #e0a72e); } .ds-cover svg { display: block; width: 100%; height: auto; }"
+    },
+    {
+      "name": "Offset Portrait Frame",
+      "kind": "custom",
+      "description": "Small grayscale portrait on a wheat registration block at the right of the home masthead; no caption.",
+      "html": "<div class=\"ds-portrait\"><svg viewBox=\"0 0 320 400\" role=\"img\" aria-label=\"Portrait placeholder\"><rect width=\"320\" height=\"400\" fill=\"#c9c2b2\"/><circle cx=\"160\" cy=\"150\" r=\"62\" fill=\"#14344a\"/><path d=\"M60 400c0-70 45-120 100-120s100 50 100 120z\" fill=\"#14344a\"/></svg></div>",
+      "css": ".ds-portrait { position: relative; width: 8rem; margin: 0 0.6rem 0.6rem 0; } .ds-portrait::before { content: ''; position: absolute; inset: 0; transform: translate(0.6rem, 0.6rem); background: var(--wheat, #e0a72e); } .ds-portrait svg { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border: 1px solid rgba(243, 239, 228, 0.65); filter: grayscale(1) contrast(1.04); }"
+    },
+    {
+      "name": "Home Logbook",
+      "kind": "custom",
+      "description": "The home page log: a right-aligned date gutter closed by a 2px harbor rule, brick year numerals in each group's first gutter cell, a headline-weight newest entry, then one-line entries with tags directly beside their titles.",
+      "html": "<div class=\"ds-log\"><div class=\"ds-log-group\"><h3 class=\"ds-log-year\">2022</h3><ol class=\"ds-log-list\"><li class=\"ds-log-entry ds-newest\"><time class=\"ds-log-date\">Mar 29</time><div class=\"ds-log-body\"><h4><a href=\"#\">Why I Stopped Using To-Do Code Comments</a></h4><p>I’ve largely stopped using To-Do comments in my code. Here’s why, and what I do instead.</p><ul class=\"ds-tags\"><li><a href=\"#\">Programming</a></li></ul></div></li><li class=\"ds-log-entry\"><time class=\"ds-log-date\">Mar 16</time><div class=\"ds-log-body\"><h4><a href=\"#\">Building a Svelte ECommerce Site</a></h4><ul class=\"ds-tags\"><li><a href=\"#\">Web Development</a></li></ul></div></li></ol></div></div>",
+      "css": ".ds-log { --g: 9.5rem; background: var(--chalk, #f3efe4); font-family: var(--sans, Arial, sans-serif); } .ds-log-group, .ds-log-entry { display: grid; grid-template-columns: var(--g) minmax(0, 1fr); } .ds-log-year { grid-column: 1; grid-row: 1; position: relative; z-index: 1; margin: 0; padding: 1.8rem 1.5rem 0 0; border-right: 2px solid var(--harbor, #14344a); color: var(--brick, #ad3c27); font-size: 2rem; font-weight: 800; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; } .ds-log-list { grid-column: 1 / -1; grid-row: 1; margin: 0; padding: 0; list-style: none; } .ds-log-date { padding: 1.2rem 1.5rem 0 0; border-right: 2px solid var(--harbor, #14344a); color: var(--harbor, #14344a); font-size: 0.86rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; } .ds-newest .ds-log-date { padding-top: 4.6rem; } .ds-log-body { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 2rem; padding: 1rem 0 1.05rem 2.5rem; border-bottom: 1px solid var(--rule, #cec7b6); } .ds-log-body h4 { flex: 1 1 18rem; margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; } .ds-log-body h4 a { color: var(--harbor, #14344a); text-decoration: none; } .ds-log-body h4 a:hover { color: var(--brick, #ad3c27); } .ds-log-body a:focus-visible { outline: 3px solid var(--brick, #ad3c27); outline-offset: 3px; } .ds-newest .ds-log-body { display: block; padding: 2rem 0 2.2rem 2.5rem; border-bottom: 2px solid var(--harbor, #14344a); } .ds-newest h4 { max-width: 24ch; font-size: 2.9rem; font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; } .ds-newest p { max-width: 40rem; margin: 0.9rem 0 0; color: var(--body, #4f5757); font-family: var(--serif, Georgia, serif); font-size: 1.15rem; line-height: 1.6; } .ds-tags { display: flex; flex-wrap: wrap; gap: 0.45rem 0.9rem; margin: 0.9rem 0 0; padding: 0; list-style: none; } .ds-log-body > .ds-tags { margin: 0; } .ds-newest .ds-tags { margin-top: 0.9rem; } .ds-tags a { color: var(--brick, #ad3c27); font-size: 0.78rem; text-decoration: none; } .ds-tags a:hover { text-decoration: underline; }"
+    },
+    {
+      "name": "Footer Colophon",
+      "kind": "nav",
+      "description": "Quiet three-column colophon on press ink under a 4px brick rule.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-grid\"><div><a class=\"ds-footer-name\" href=\"#\">Alex Popoutsis</a><p>Writing about software, data, and home automation.</p></div><ul><li><a href=\"#\">Writing</a></li><li><a href=\"#\">Résumé</a></li><li><a href=\"#\">Services</a></li><li><a href=\"#\">Contact</a></li></ul><ul><li><a href=\"#\">contact@apop.tech</a></li><li><a href=\"#\">GitHub</a></li><li><a href=\"#\">LinkedIn</a></li><li><a href=\"#\">X (Twitter)</a></li></ul></div><p class=\"ds-footer-legal\">© 2019–2026 Alex Popoutsis</p></footer>",
+      "css": ".ds-footer { padding: 2.5rem 2rem 1.6rem; border-top: 4px solid var(--brick, #ad3c27); background: var(--ink, #101820); color: var(--chalk-soft, #e8e0cf); font-family: var(--sans, Arial, sans-serif); } .ds-footer-grid { display: grid; grid-template-columns: 1.4fr 0.6fr 0.8fr; gap: 2rem; } .ds-footer-name { color: var(--chalk, #f3efe4); font-size: 1.05rem; font-weight: 750; letter-spacing: -0.025em; text-decoration: none; } .ds-footer p { margin: 0.6rem 0 0; font-family: var(--serif, Georgia, serif); line-height: 1.55; } .ds-footer ul { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; } .ds-footer ul a { color: var(--chalk, #f3efe4); font-size: 0.86rem; text-decoration: none; } .ds-footer a:hover { color: var(--wheat, #e0a72e); text-decoration: underline; } .ds-footer a:focus-visible { outline: 3px solid var(--wheat, #e0a72e); outline-offset: 3px; } .ds-footer .ds-footer-legal { margin-top: 2.5rem; padding-top: 1.1rem; border-top: 1px solid rgba(232, 224, 207, 0.16); font-family: var(--sans, Arial, sans-serif); font-size: 0.78rem; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Journal",
+    "overview": "apop.tech looks like a working notebook that happens to be set in type: warm paper stock, a deep harbor-blue cover, ruled sections, dated entries, and one brick-red mark carrying whatever is current. It is not a portfolio shell and not a magazine. The page is organized like a journal — bands of cover, entry, note, and colophon — with the writing always in the middle.\n\nThe system is print-derived rather than screen-derived. Full-bleed color bands separate sections instead of cards floating on a neutral canvas. Headlines are set heavy and tight in Archivo's wide axis, the way a cover title is stamped; long-form reading drops into Source Serif 4 with generous leading. Color is applied in flat, opaque passes: harbor for structure, brick for attention, wheat for emphasis and offset registration. Depth comes from unblurred offset blocks of solid color, never from blur.\n\nDensity alternates deliberately. Archive rows and résumé entries are tight and tabular, with dates holding a fixed column; article bodies open up to a 42rem measure (about 75 characters). The result should feel made and maintained by one person — practical, warm, and a little hand-set — not generated by a template.",
+    "keyCharacteristics": [
+      "Warm chalk paper ground with a harbor-blue structural cover and footer.",
+      "Full-bleed horizontal bands, never a card grid.",
+      "Big, tight, wide-axis Archivo headlines against Source Serif 4 reading copy.",
+      "Flat brick and wheat passes used as registration colors, not gradients.",
+      "Hard, unblurred offset shadows and thick rules instead of rounded chrome.",
+      "Date-led, tabular lists with fixed metadata columns."
+    ],
+    "rules": [
+      {
+        "name": "The Two-Ink Rule",
+        "body": "Harbor carries structure and brick carries attention; wheat is the third pass used for marking and offset. Never blend them into a gradient, and never introduce a fourth hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Stock Rule",
+        "body": "Every page ground is warm chalk (#f3efe4). Pure white and cool gray surfaces are out of system.",
+        "section": "colors"
+      },
+      {
+        "name": "The Voice Split Rule",
+        "body": "Archivo carries structure, navigation, labels, and dates; Source Serif 4 carries anything read in sentences. Never set a paragraph of prose in Archivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tight Display Rule",
+        "body": "Display and headline type is set at 0.9–0.95 line-height with tracking between -0.03em and -0.055em. Loose display type is off-system.",
+        "section": "typography"
+      },
+      {
+        "name": "The Band Stack Rule",
+        "body": "Structure comes from full-bleed color bands and ruled lists. Do not rebuild a section as a floating card on a neutral canvas.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fixed Column Rule",
+        "body": "Dates, years, and metadata keep a declared column width and tabular numerals. They are never floated to wherever the text happens to end.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hard Shadow Rule",
+        "body": "Every shadow is a solid, unblurred offset. A blur radius is never part of this system.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Radius stays at 0. If a shape needs softening, use a rule or an offset block, not a curve.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use warm chalk (#f3efe4) as the page ground and harbor (#14344a) for structural bands, headers, and primary actions.",
+      "**Do** build sections as full-bleed bands with a constrained inner wrap, not as floating cards.",
+      "**Do** keep corners square (0 radius) and use rules (1–6px) to define edges and hierarchy.",
+      "**Do** set display type in Archivo at 0.9–0.95 line-height with -0.03em to -0.055em tracking and a 104–114% width axis.",
+      "**Do** set reading copy in Source Serif 4 at 42rem and 1.78 leading.",
+      "**Do** make depth a hard, unblurred offset in wheat, aligned down and to the right.",
+      "**Do** use tabular numerals and fixed date columns in lists.",
+      "**Do** keep brick and wheat as flat, opaque passes; one accent per band."
+    ],
+    "donts": [
+      "**Don't** use gradient fills, blurred shadows, or glass effects.",
+      "**Don't** introduce pure white or cool-gray surfaces; warm chalk is the lightest ground.",
+      "**Don't** round corners, make pills, or fill tags as chips.",
+      "**Don't** rebuild the archive as an identical card grid.",
+      "**Don't** set paragraphs in Archivo or article prose in all caps.",
+      "**Don't** put an eyebrow or kicker label above a heading.",
+      "**Don't** drift toward a dark terminal theme with neon accents — the confirmed anti-reference for this site.",
+      "**Don't** add a fourth accent hue; harbor, brick, and wheat are the whole color argument.",
+      "**Don't** use brick and wheat as adjacent large washes in the same band; they mark, they do not compete."
+    ]
+  }
+}

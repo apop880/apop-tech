@@ -6,32 +6,67 @@ import { Image } from 'astro:assets';
 interface Props {
   posts: BlogPost[];
   showTags?: boolean;
+  groupByYear?: boolean;
 }
 
-const { posts, showTags = true } = Astro.props;
+const { posts, showTags = true, groupByYear = false } = Astro.props;
+const years = groupByYear ? [...new Set(posts.map((post) => post.data.pubDate.getUTCFullYear()))] : [];
 ---
 
-<ol class="post-list">
-  {posts.map((post) => (
-    <li class="post-row">
-      <div class="post-date">
-        <span class="date-year">{post.data.pubDate.getUTCFullYear()}</span>
-        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, { year: undefined })}</time>
-      </div>
-      <div class="post-summary">
-        <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
-        <p>{post.data.description}</p>
-        {showTags && post.data.tags.length > 0 && (
-          <ul class="tag-list" aria-label="Post topics">
-            {post.data.tags.map((tag) => <li><a href={`/posts/${tag}/`}>{tagName(tag)}</a></li>)}
-          </ul>
+{groupByYear ? (
+  <div class="post-groups">
+    {years.map((year) => (
+      <section class="post-year-group" aria-labelledby={`year-${year}`}>
+        <h2 id={`year-${year}`} class="post-year-head">{year}</h2>
+        <ol class="post-list">
+          {posts.filter((post) => post.data.pubDate.getUTCFullYear() === year).map((post) => (
+            <li class="post-row">
+              <div class="post-date">
+                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, { month: 'short', year: undefined })}</time>
+              </div>
+              <div class="post-summary">
+                <h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3>
+                <p>{post.data.description}</p>
+                {showTags && post.data.tags.length > 0 && (
+                  <ul class="tag-list">
+                    {post.data.tags.map((tag) => <li><a href={`/posts/${tag}/`}>{tagName(tag)}</a></li>)}
+                  </ul>
+                )}
+              </div>
+              {post.data.cover && (
+                <a class="post-thumb" href={`/posts/${post.id}/`} tabindex="-1" aria-hidden="true">
+                  <Image src={post.data.cover} alt="" width={180} height={126} fit="cover" loading="lazy" decoding="async" />
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+) : (
+  <ol class="post-list">
+    {posts.map((post) => (
+      <li class="post-row">
+        <div class="post-date">
+          <span class="date-year">{post.data.pubDate.getUTCFullYear()}</span>
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, { year: undefined })}</time>
+        </div>
+        <div class="post-summary">
+          <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+          <p>{post.data.description}</p>
+          {showTags && post.data.tags.length > 0 && (
+            <ul class="tag-list">
+              {post.data.tags.map((tag) => <li><a href={`/posts/${tag}/`}>{tagName(tag)}</a></li>)}
+            </ul>
+          )}
+        </div>
+        {post.data.cover && (
+          <a class="post-thumb" href={`/posts/${post.id}/`} tabindex="-1" aria-hidden="true">
+            <Image src={post.data.cover} alt="" width={180} height={126} fit="cover" loading="lazy" decoding="async" />
+          </a>
         )}
-      </div>
-      {post.data.cover && (
-        <a class="post-thumb" href={`/posts/${post.id}/`} tabindex="-1" aria-hidden="true">
-          <Image src={post.data.cover} alt="" width={180} height={126} fit="cover" loading="lazy" decoding="async" />
-        </a>
-      )}
-    </li>
-  ))}
-</ol>
+      </li>
+    ))}
+  </ol>
+)}

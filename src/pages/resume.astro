@@ -18,50 +18,52 @@ const education = await Promise.all((resumeData.Education ?? []).map(async (item
 ---
 
 <BaseLayout title="Résumé" description="Alex Popoutsis’s work experience, education, and skills.">
-  <div class="container">
-    <PageHeading title="Résumé" description="Experience in data integration, software, and technical operations." />
-    <section class="reading-column" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Work experience</h2>
-      {employers.map((employer) => (
-        <section>
-          <header class="resume-employer">
-            <h2>{employer.Name}</h2>
-            <p>{employer.Location} <span aria-hidden="true">·</span> {employer.Dates}</p>
-          </header>
-          {employer.roles.map((role) => (
-            <article class="resume-role">
-              <h3>{role.Name}</h3>
-              <p class="dates">{role.Dates}</p>
-              <div class="prose-copy" set:html={role.descriptionHtml} />
-            </article>
-          ))}
-        </section>
-      ))}
+  <PageHeading title="Résumé" description="Experience in data integration, software, and technical operations." />
+  <div class="page-content">
+    <div class="wrap resume-column">
+      <section class="resume-section" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Work experience</h2>
+        {employers.map((employer) => (
+          <section class="resume-employer-block">
+            <header class="resume-employer">
+              <h3>{employer.Name}</h3>
+              <p>{employer.Location} <span aria-hidden="true">·</span> {employer.Dates}</p>
+            </header>
+            {employer.roles.map((role) => (
+              <article class="resume-role">
+                <h4>{role.Name}</h4>
+                <p class="dates">{role.Dates}</p>
+                <div class="prose-copy" set:html={role.descriptionHtml} />
+              </article>
+            ))}
+          </section>
+        ))}
+      </section>
 
-      <section class="section-rule" aria-labelledby="education-heading">
+      <section class="resume-section" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
         {education.map((item) => (
-          <article class="project-entry">
+          <article class="resume-entry">
             <h3>{item.Degree}</h3>
-            <p class="project-meta">{item.School} <span aria-hidden="true">·</span> {item.Location} <span aria-hidden="true">·</span> {item.Year}</p>
+            <p class="entry-meta">{item.School} <span aria-hidden="true">·</span> {item.Location} <span aria-hidden="true">·</span> {item.Year}</p>
             <div class="prose-copy" set:html={item.descriptionHtml} />
           </article>
         ))}
       </section>
 
-      <section class="section-rule" aria-labelledby="skills-heading">
+      <section class="resume-section" aria-labelledby="skills-heading">
         <h2 id="skills-heading">Skills</h2>
         <dl>
           {(resumeData.Skills ?? []).map((skill) => <div class="skill-row"><dt>{skill.Category}</dt><dd>{skill.Skills}</dd></div>)}
         </dl>
       </section>
 
-      <section class="section-rule" aria-labelledby="recognition-heading">
+      <section class="resume-section" aria-labelledby="recognition-heading">
         <h2 id="recognition-heading">Recognition</h2>
-        <ul class="quiet-links">
+        <ul class="recognition-list">
           {(resumeData.Recognition ?? []).map((award) => <li><strong>{award.Award}</strong><span>{award.Date}</span></li>)}
         </ul>
       </section>
-    </section>
+    </div>
   </div>
 </BaseLayout>

@@ -12,17 +12,19 @@ const services = await Promise.all((servicesData.Service ?? []).map(async (servi
 ---
 
 <BaseLayout title="Services" description="Technology services for homes and small businesses.">
-  <div class="container">
-    <PageHeading title="Services" description="Practical help with websites, data, and home technology." />
-    <div class="reading-column prose-copy" set:html={intro} />
-    <div class="reading-column">
-      {services.map((service) => (
-        <article class="service-entry">
-          <h2>{service.Name}</h2>
-          <div class="prose-copy" set:html={service.descriptionHtml} />
-        </article>
-      ))}
-      <section class="section-rule" aria-labelledby="services-contact">
+  <PageHeading title="Services" description="Practical help with websites, data, and home technology." />
+  <div class="page-content">
+    <div class="wrap">
+      <div class="services-intro prose-copy" set:html={intro} />
+      <div class="service-list">
+        {services.map((service) => (
+          <article class="service-entry">
+            <h2>{service.Name}</h2>
+            <div class="prose-copy" set:html={service.descriptionHtml} />
+          </article>
+        ))}
+      </div>
+      <section class="service-contact" id="contact" aria-labelledby="services-contact">
         <h2 id="services-contact">Talk about a project</h2>
         <p>Tell me what you need and I’ll get back to you.</p>
         <form class="form-grid" name="services" method="POST" action="/success/" data-netlify="true" netlify-honeypot="bot-field">

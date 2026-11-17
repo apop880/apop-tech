@@ -5,10 +5,13 @@ import { site } from '../lib/site';
 ---
 
 <BaseLayout title="Contact" description="Contact Alex Popoutsis about a project or question.">
-  <div class="container">
-    <PageHeading title="Contact" description="Have a question or a project in mind? Send a note." />
-    <div class="reading-column">
-      <p>You can reach me at <a href={`mailto:${site.email}`}>{site.email}</a> or use the form below.</p>
+  <PageHeading title="Contact" description="Have a question or a project in mind? Send a note." />
+  <div class="page-content">
+    <div class="wrap contact-layout">
+      <div>
+        <p class="contact-email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="contact-note">Prefer email? That works too. I read every message.</p>
+      </div>
       <form class="form-grid" name="contact" method="POST" action="/success/" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact" />
         <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>

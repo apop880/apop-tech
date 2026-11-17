@@ -5,3 +5,17 @@ dist/
 .env
 .env.*
 !.env.example
+.codex/
+
+# Impeccable local/runtime state
+.impeccable/config.local.json
+.impeccable/hook.*.json
+.impeccable/live/roots.json
+.impeccable/live/server.json
+.impeccable/live/sessions/
+.impeccable/live/annotations/
+.impeccable/critique/*
+!.impeccable/critique/ignore.md
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/

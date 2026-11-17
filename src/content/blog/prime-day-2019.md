@@ -100,4 +100,4 @@ Plugs are the main product I'm looking for this year. I've heard good things abo
 
 
 
-Are there any specific deals you're looking for? Let me know in the comments!
+Are there any specific deals you're looking for? [Let me know](/contact/).

@@ -301,4 +301,4 @@ If I wanted to improve this in the future, the biggest low-hanging fruit would b
 
 In a situation where we started to use Reverse ETL more, I'd probably consider reaching for a true Reverse ETL tool with standard, maintained connectors to all of these data warehouse systems. Those are more likely to be optimized for performance and reliability versus building something myself with the linked server approach. Still, as a one-off, this got the job done and was a good learning experience. If I was going to use it more going forward, I'd probably clean up a few things in the code, such as renaming some of the variables and reordering some of the table creation dynamic SQL construction to happen before the `INSERT` statement creation. Things got a little messy as I added on new variables or sections of code each time I hit a new roadblock.
 
-If you made it all the way to the end, I hope you found this post insightful! Let me know in the comments or on Twitter if you have any questions about my approach.
+If you made it all the way to the end, I hope you found this post insightful! Let me know on Twitter if you have any questions about my approach.

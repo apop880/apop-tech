@@ -82,4 +82,4 @@ Summary
 
 
 
-As you can see, Home Assistant really can run on a wide variety of hardware, giving you lots of options to pick from when you're ready to get started. Do you have questions or want more information about a specific configuration? Feel free to reach out in the comment section below.
+As you can see, Home Assistant really can run on a wide variety of hardware, giving you lots of options to pick from when you're ready to get started. Do you have questions or want more information about a specific configuration? Feel free to [get in touch](/contact/).

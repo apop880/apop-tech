@@ -20,16 +20,6 @@ export async function getStaticPaths() {
 
   for (const post of posts) add(post.id, { kind: 'post', post });
 
-  for (let page = 1; page < Math.ceil(posts.length / postsPerPage); page++) {
-    add(String(page), {
-      kind: 'archive',
-      title: 'Writing',
-      posts: posts.slice(page * postsPerPage, (page + 1) * postsPerPage),
-      previous: page > 1 ? `/posts/${page - 1}/` : '/posts/',
-      next: page + 1 < Math.ceil(posts.length / postsPerPage) ? `/posts/${page + 1}/` : undefined,
-    });
-  }
-
   for (const tag of tags) {
     const slug = tag.slug;
     const tagged = posts.filter((post) => post.data.tags.includes(slug));
@@ -37,11 +27,20 @@ export async function getStaticPaths() {
     const currentPageCount = single ? 1 : Math.ceil(tagged.length / postsPerPage);
     const legacyPageCount = (legacyTagPageCounts as Record<string, number>)[slug] ?? 0;
     const pageCount = Math.max(currentPageCount, legacyPageCount, 1);
-    add(slug, { kind: 'tag', title: `Posts tagged ${tagName(slug)}`, slug, posts: tagged.slice(0, postsPerPage), page: 0, pageCount });
+    add(slug, {
+      kind: 'tag',
+      title: `Posts tagged ${tagName(slug)}`,
+      description: `Everything filed under ${tagName(slug)}.`,
+      slug,
+      posts: tagged.slice(0, postsPerPage),
+      page: 0,
+      pageCount,
+    });
     for (let page = 1; page < pageCount; page++) {
       add(`${slug}/${page}`, {
         kind: 'tag',
         title: `Posts tagged ${tagName(slug)}`,
+        description: `Everything filed under ${tagName(slug)}.`,
         slug,
         posts: tagged.slice(page * postsPerPage, (page + 1) * postsPerPage),
         page,
@@ -54,11 +53,20 @@ export async function getStaticPaths() {
     const [year, monthNumber] = month.key.split('/');
     const archived = posts.filter((post) => `${post.data.pubDate.getUTCFullYear()}/${post.data.pubDate.getUTCMonth() + 1}` === month.key);
     const pageCount = Math.ceil(archived.length / postsPerPage);
-    add(month.key, { kind: 'month', title: `Posts from ${month.label}`, key: month.key, posts: archived.slice(0, postsPerPage), page: 0, pageCount });
+    add(month.key, {
+      kind: 'month',
+      title: `Posts from ${month.label}`,
+      description: `Everything posted in ${month.label}.`,
+      key: month.key,
+      posts: archived.slice(0, postsPerPage),
+      page: 0,
+      pageCount,
+    });
     for (let page = 1; page < pageCount; page++) {
       add(`${year}/${monthNumber}/${page}`, {
         kind: 'month',
         title: `Posts from ${month.label}`,
+        description: `Everything posted in ${month.label}.`,
         key: month.key,
         posts: archived.slice(page * postsPerPage, (page + 1) * postsPerPage),
         page,
@@ -86,13 +94,11 @@ if (route.kind === 'post') {
 const isPost = route.kind === 'post';
 const post = isPost ? route.post : undefined;
 const activePage = (route.page ?? 0) + 1;
-const next = route.kind === 'archive'
-  ? route.next
-  : activePage < route.pageCount
-    ? route.kind === 'tag'
-      ? `/posts/${route.slug}/${activePage}/`
-      : `/posts/${route.key}/${activePage}/`
-    : undefined;
+const next = activePage < route.pageCount
+  ? route.kind === 'tag'
+    ? `/posts/${route.slug}/${activePage}/`
+    : `/posts/${route.key}/${activePage}/`
+  : undefined;
 const previous = route.page > 0
   ? route.kind === 'tag'
     ? route.page === 1 ? `/posts/${route.slug}/` : `/posts/${route.slug}/${route.page - 1}/`
@@ -103,40 +109,54 @@ const previous = route.page > 0
 {isPost && post ? (
   <BaseLayout title={post.data.title} description={post.data.description} canonical={post.data.canonicalURL} type="article" image={post.data.coverUrl}>
     <article>
-      <header class="article-header">
-        <p class="eyebrow">Field notes</p>
-        <h1>{post.data.title}</h1>
-        <p class="article-deck">{post.data.description}</p>
-        <div class="article-meta">
-          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-          {post.data.updatedDate && <span>Updated {formatDate(post.data.updatedDate)}</span>}
+      <header class="article-band">
+        <div class="wrap">
+          <h1>{post.data.title}</h1>
+          <p class="article-deck">{post.data.description}</p>
+          <div class="article-band-foot">
+            <div class="article-meta">
+              <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+              {post.data.updatedDate && <span>Updated {formatDate(post.data.updatedDate)}</span>}
+            </div>
+            {post.data.tags.length > 0 && (
+              <ul class="tag-list" aria-label="Post topics">
+                {post.data.tags.map((slug: string) => <li><a href={`/posts/${slug}/`}>{tagName(slug)}</a></li>)}
+              </ul>
+            )}
+          </div>
         </div>
-        {post.data.tags.length > 0 && (
-          <ul class="tag-list" aria-label="Post topics">
-            {post.data.tags.map((slug: string) => <li><a href={`/posts/${slug}/`}>{tagName(slug)}</a></li>)}
-          </ul>
-        )}
       </header>
-      {post.data.cover && !post.data.hideCover && <Image class="article-cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(min-width: 72rem) 58rem, 100vw" loading="eager" />}
-      <div class="prose"><Content /></div>
+      <div class="article-body wrap">
+        {post.data.cover && !post.data.hideCover && <Image class="article-cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(min-width: 72rem) 60rem, 100vw" loading="eager" fetchpriority="high" />}
+        <div class="prose"><Content /></div>
+      </div>
       {related.length > 0 && (
-        <section class="reading-column article-end" aria-labelledby="related-heading">
-          <div>
-            <h2 id="related-heading">Related writing</h2>
-            <ul class="quiet-links">
-              {related.map((item) => <li><a href={`/posts/${item.id}/`}>{item.data.title}</a><span>{formatDate(item.data.pubDate, { year: undefined })}</span></li>)}
+        <section class="related-band" aria-labelledby="related-heading">
+          <div class="wrap related-grid">
+            <div>
+              <h2 id="related-heading">Related writing</h2>
+              <a class="related-all" href="/posts/">All posts</a>
+            </div>
+            <ul class="related-list">
+              {related.map((item) => (
+                <li>
+                  <a href={`/posts/${item.id}/`}>
+                    <span>{item.data.title}</span>
+                    <time datetime={item.data.pubDate.toISOString()}>{formatDate(item.data.pubDate, { year: undefined })}</time>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
-          <a href="/posts/">All posts</a>
         </section>
       )}
     </article>
   </BaseLayout>
 ) : (
-  <BaseLayout title={route.title} description={route.title}>
-    <div class="container">
-      <PageHeading title={route.title} />
-      <div class="archive-layout">
+  <BaseLayout title={route.title} description={route.description ?? route.title}>
+    <PageHeading title={route.title} description={route.description} />
+    <div class="page-content">
+      <div class="wrap archive-layout">
         <div>
           <PostList posts={route.posts} />
           {(previous || next) && (

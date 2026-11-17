@@ -19,7 +19,7 @@ const {
   image = '/images/alex2.jpg',
   type = 'website',
 } = Astro.props;
-const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
+const pageTitle = title === site.name ? `${site.name} — Software, data & home automation` : `${title} | ${site.name}`;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.origin).toString();
 const imageUrl = new URL(image, site.origin).toString();
 ---
@@ -30,6 +30,7 @@ const imageUrl = new URL(image, site.origin).toString();
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#14344a" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" />
@@ -45,7 +46,7 @@ const imageUrl = new URL(image, site.origin).toString();
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
-    <main id="main" class="site-main">
+    <main id="main" class="site-main" tabindex="-1">
       <slot />
     </main>
     <SiteFooter />

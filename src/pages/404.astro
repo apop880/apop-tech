@@ -1,12 +1,16 @@
 ---
+import PageHeading from '../components/PageHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found" description="The page you requested could not be found.">
-  <section class="container reading-column">
-    <p class="eyebrow">404</p>
-    <h1>That page isn’t here.</h1>
-    <p>The address may have changed, or the page may have moved.</p>
-    <p><a href="/posts/">Browse the writing archive</a> or <a href="/">return home</a>.</p>
-  </section>
+  <PageHeading title="That page isn’t here." description="The address may have changed, or the page may have moved." />
+  <div class="page-content">
+    <div class="wrap">
+      <p class="page-actions">
+        <a href="/posts/">Browse the writing archive</a>
+        <a href="/">Return home</a>
+      </p>
+    </div>
+  </div>
 </BaseLayout>

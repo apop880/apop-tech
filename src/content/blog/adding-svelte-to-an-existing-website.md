@@ -260,4 +260,4 @@ A second way to add some Svelte elements to an existing web project would be to 
 
 This is a great strategy to bring Svelte into your project, piece-by-piece. Like remodeling a house one room at a time, I was able to slowly convert sections of the site to use Svelte as the frontend, rather than ripping everything out and starting from scratch. It's also a great way to dip your toe into the water with Svelte, trying it out with an existing codebase, seeing how it works, and seeing if you experience any performance benefits from the change.
 
-If you've made it this far, thanks for reading this tutorial! If you run into any questions or issues, I'm happy to try and help you through them! Feel free to reach out to me on <a href="https://twitter.com/apopoutsis" target="_blank" rel="noopener noreferrer">Twitter</a> or in the comments below.
+If you've made it this far, thanks for reading this tutorial! If you run into any questions or issues, I'm happy to try and help you through them! Feel free to reach out to me on <a href="https://twitter.com/apopoutsis" target="_blank" rel="noopener noreferrer">Twitter</a>.

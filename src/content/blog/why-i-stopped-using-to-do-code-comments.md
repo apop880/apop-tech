@@ -55,4 +55,4 @@ There's even more to unpack potentially, such as opportunities for automation be
 
 If you aren't using anything more than comments to track to-dos, I'd highly recommend giving GitHub Issues a shot (or GitLab, Bitbucket, etc. if you use a different source control system). It's easy to give it a try on a small personal project to see if you like the workflow, before trying it out on a larger project.
 
-Do you have another preferred way to track the to-do list in your codebase? Let me know in the comments below, <a href="https://twitter.com/apopoutsis" target="_blank" rel="noopener noreferrer">or on Twitter.</a>
+Do you have another preferred way to track the to-do list in your codebase? Let me know <a href="https://twitter.com/apopoutsis" target="_blank" rel="noopener noreferrer">on Twitter.</a>

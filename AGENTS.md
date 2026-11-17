@@ -3,7 +3,7 @@
 ## Project direction
 
 - Keep this an Astro static site (`output: 'static'`) deployed to Netlify. No Strapi runtime, server adapter, comments, or analytics.
-- Follow the field-notes design direction in `PLAN.md` in the sibling `apop-tech-sandbox/` folder: cool mist/ink palette, Public Sans for interface text, Source Serif 4 for long-form reading, date-led writing lists, restrained emphasis, and no generic card-grid or gradient treatment.
+- Follow the "Field Journal" design system in `DESIGN.md`, which supersedes the earlier cool-mist / Public Sans direction in the sandbox `PLAN.md`: warm chalk paper ground, harbor ink for structure, brick for attention, signal wheat for marking; Archivo for headings, navigation, labels, and dates; Source Serif 4 for anything read in sentences; date-led writing lists with fixed date columns; square corners and unblurred offset shadows; and no card grids, gradients, or fourth accent hue.
 - Maintain responsive layouts, semantic HTML, visible keyboard focus, WCAG AA contrast, and `prefers-reduced-motion` support.
 
 ## Content and routes
@@ -11,7 +11,7 @@
 - Blog entries are Astro content collection Markdown files in `src/content/blog/`. The filename is the canonical slug; preserve existing `/posts/{slug}/` URLs.
 - Frontmatter is validated in `src/content.config.ts`. Keep `title`, `description`, `pubDate`, tags, and image alt text accurate. `cover` is an optimized local asset; `coverUrl` retains the public `/uploads/...` URL for metadata.
 - `src/data/` contains migrated services, résumé, and tag data. These are build-time files, not API calls.
-- `src/pages/posts/[...path].astro` generates article, topic, month, and pagination routes. `src/data/legacy-tag-page-counts.json` preserves two empty legacy tag-page URLs; don’t remove these without checking redirects.
+- `src/pages/posts/index.astro` renders all posts in one year-grouped list (`netlify.toml` 301-redirects legacy `/posts/1/`–`/posts/4/` to `/posts/`). `src/pages/posts/[...path].astro` generates article, topic, month, and topic/month pagination routes. `src/data/legacy-tag-page-counts.json` preserves two empty legacy tag-page URLs; don’t remove these without checking redirects.
 - The migrated post text and several structured pages are old. Ask Alex to review time-sensitive résumé, services, and About copy before production deploy.
 - Contact and Services forms use Netlify Forms. Keep their form names and hidden `form-name` fields aligned with the Netlify configuration.
 

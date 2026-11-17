@@ -343,5 +343,5 @@ Bluetooth Low Energy (BLE) devices some utility as inexpensive beacons to
 interface with a smart phone and detect what rooms in the house are occupied.
 
 
-If you have questions about smart home hardware, let me know
-in the comments!
+If you have questions about smart home hardware,
+[let me know](/contact/).

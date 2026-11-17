@@ -25,3 +25,23 @@
   from = "/projects/*"
   to = "/"
   status = 301
+
+[[redirects]]
+  from = "/posts/1/*"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/2/*"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/3/*"
+  to = "/posts/"
+  status = 301
+
+[[redirects]]
+  from = "/posts/4/*"
+  to = "/posts/"
+  status = 301

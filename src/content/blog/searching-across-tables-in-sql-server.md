@@ -159,4 +159,4 @@ Finally, we conclude our code by selecting the results from our `DataToReview` t
 
 The above might not necessarily be a specific scenario you face in SQL Server, but knowing how to dynamically search `INFORMATION_SCHEMA` for tables, columns, and more is a very useful thing to have in your skillset. Likewise, being able to iterate through results with cursors and build SQL statements dynamically can help save you a great deal of time.
 
-Have questions or suggestions on other ways to solve this problem? Feel free to comment below or reach out <a href="https://twitter.com/apopoutsis" target="_blank" rel="noopener noreferrer">on Twitter!</a>
+Have questions or suggestions on other ways to solve this problem? Feel free to reach out <a href="https://twitter.com/apopoutsis" target="_blank" rel="noopener noreferrer">on Twitter!</a>

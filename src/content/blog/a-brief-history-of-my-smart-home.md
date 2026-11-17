@@ -9,7 +9,7 @@ hideCover: false
 
 Over the last two-plus years, I've gone from being a skeptic about smart home technology, to dabbling at the edges of it, to building out basic smart home functionality, to finally, the fully-realized but ever-evolving setup I have now. Here's a brief history on how I've gotten to this point, and a little bit about where I plan to go next.
 
-### The Beginning
+## The Beginning
 
 My journey really began when my wife and I moved into a new home in spring of 2017. Having a new place, with a blank slate, got the gears turning in my mind around all the possibilities that existed to really "make it our own." Smart home technology made an appearance on my list, but I was still struggling to really pinpoint good use cases for it. At the time, the Google Home and Amazon Alexa smart speakers were picking up steam among the average consumer. Along with smart speakers, smart lighting was the other main piece of technology receiving the most attention from consumers and the media. In my mind, though, I didn't see the current appeal with just those two devices. Yes, being able to talk to my home or change the color of my lighting sounded appealing, but nothing compelling enough to move forward with a purchase had stuck out just yet.
 
@@ -19,7 +19,7 @@ Fast forward to Black Friday 2017, where Home Depot's ad contained numerous Smar
 
 Instead, I opted to take a more measured approach to my initial exploration of building out a smart home. At our previous house, we had replaced a regular light switch with one that was timer-enabled, so that we could program a light to turn on and off on a daily schedule. It was a nice feature, though the internal clock on the switch was quite flaky and the interface was not very user-friendly. I set off in search of a smarter light switch that would enable us to recreate that setup, and I found the <a href="https://www.amazon.com/Smart-Wi-Fi-Light-Switch-TP-Link/dp/B01EZV35QU" class="is-link">TP-Link HS200 Smart Light Switch</a>. It was a reasonably priced product, and it was Wi-Fi based, so it was a standalone product with no additional hub required to set it up. I wondered a little bit about the ability to integrate it into a larger setup later, but since I mainly wanted to use it for some pre-programmed time based lighting, I wasn't terribly concerned.
 
-### Starting with SmartThings
+## Starting with SmartThings
 
 ![](/images/smartthings.jpg)
 
@@ -29,7 +29,7 @@ However, I soon ran across some challenges with SmartThings. For one, they have 
 
 The biggest limitation of all was the SmartThings cloud platform. Early on, I didn't have many issues with it, but the last few months of 2018, it was prone to downtimes and delays. Several times, we couldn't control our lights, or there would be sporadic issues with commands being ignored or lights taking a long time to respond. These issues became more and more frustrating as they became more and more frequent. To me, the unreliability of the cloud is what's really holding back the smart home. I want lights to turn on or off as quickly as they do with a physical switch, and that just wasn't the case. Even when the cloud was performing at full capacity, there was still a small but noticeable delay in comparison to flipping a switch. Support tickets to SmartThings also took weeks to turn around, and with all these issues, I felt like the platform was not going to be the best long-term option for our home.
 
-### Home Assistant: Better, Faster, Stronger
+## Home Assistant: Better, Faster, Stronger
 
 ![](/images/hass.png)
 

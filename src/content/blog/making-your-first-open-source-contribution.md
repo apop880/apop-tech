@@ -41,4 +41,4 @@ Large projects often have many open PRs. For example, Home Assistant, a project 
 
 ## Stay Involved
 
-Once you've made your first contribution, it can be a real confidence boost, and the sky is the limit from there. Open source can really open some great doors to further learning and collaboration, and it can be a lot of fun. If you have more questions, I'm always available <a href="https://twitter.com/apopoutsis" target="_blank" rel="noopener noreferrer">on Twitter</a> or in the comments below!
+Once you've made your first contribution, it can be a real confidence boost, and the sky is the limit from there. Open source can really open some great doors to further learning and collaboration, and it can be a lot of fun. If you have more questions, I'm always available <a href="https://twitter.com/apopoutsis" target="_blank" rel="noopener noreferrer">on Twitter</a>!
