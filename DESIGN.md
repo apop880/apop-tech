@@ -215,7 +215,7 @@ There are no cards. Repeated items are rows in a ruled list: a 2px harbor rule o
 A quiet colophon, not a call to action. Press-ink ground under a 4px brick rule; three columns: the chalk wordmark with the site description in chalk-soft serif, the site navigation, and the email plus social links (chalk Archivo at 0.86rem, wheat underline on hover). A chalk-soft hairline at 16% opacity separates the copyright line, which spans the first post's year to the build year in tabular numerals. Collapses to two columns at 900px with the identity block spanning both.
 
 ### Signature: Offset Portrait Frame
-A grayscale portrait at a 4/5 aspect ratio, object-position center 18%, with a 1px chalk border and a wheat block offset 0.6rem behind it. It is 8rem wide at the right of the home masthead, with no caption, and drops to 4.5rem beside the deck below 640px.
+A grayscale portrait at a 5/7 aspect ratio, object-position center, with a 1px chalk border and a wheat block offset 0.6rem behind it. It is 8rem wide at the right of the home masthead, with no caption, and drops to 4.5rem beside the deck below 640px.
 
 ### Signature: Home Logbook
 The newest eight posts as one dated log. The date gutter carries brick year numerals and short harbor dates ("Mar 29") in tabular Archivo; each year opens with a 2px harbor rule across the entry column. The newest entry is set as a headline with its serif description and tags; every other entry is one line with its existing tags sitting directly beside the title on the same baseline (tags drop under the title below 640px). The log ends with an "All N posts" link under a wheat underline.

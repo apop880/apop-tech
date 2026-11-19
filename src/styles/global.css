@@ -234,11 +234,12 @@ button, input, select, textarea { font: inherit; }
 .home-mast {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 8rem;
+  grid-template-rows: auto 1fr;
   grid-template-areas:
     'title photo'
     'deck photo';
-  column-gap: clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(1.6rem, 3vw, 2.1rem) clamp(1.75rem, 3.2vw, 2.25rem);
+  column-gap: clamp(2rem, 4.5vw, 4rem);
+  padding-block: clamp(1.6rem, 3vw, 2.1rem) clamp(1.6rem, 3vw, 2.1rem);
 }
 
 .home-hero h1 {
@@ -254,11 +255,11 @@ button, input, select, textarea { font: inherit; }
 
 .home-deck {
   grid-area: deck;
-  max-width: 42rem;
+  max-width: 60rem;
   margin: 0.85rem 0 0;
   color: var(--chalk-soft);
   font-family: var(--serif);
-  font-size: clamp(1.08rem, 1.5vw, 1.22rem);
+  font-size: clamp(1.1rem, 1.5vw, 1.26rem);
   line-height: 1.5;
 }
 
@@ -297,11 +298,11 @@ button, input, select, textarea { font: inherit; }
   position: relative;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 5 / 7;
   border: 1px solid rgb(243 239 228 / 0.65);
   background: var(--chalk-soft);
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center;
   filter: grayscale(1) contrast(1.04);
 }
 
