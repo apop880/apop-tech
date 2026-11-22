@@ -28,4 +28,4 @@ Netlify uses `npm run build` and publishes `dist/` (`netlify.toml`).
 
 The first migration includes 22 published Strapi posts and one Markdown-only post. Some résumé details date to 2021–2022 and should be reviewed before production launch. The legacy source/export archive is preserved in the sibling `apop-tech-sandbox/` folder.
 
-The Services page is currently removed; `/services/` redirects to the home page. There is no runtime CMS, commenting system, or analytics. The contact form uses Netlify Forms.
+The Services page is currently removed; `/services/` redirects to the home page. There is no runtime CMS or commenting system. The contact form uses Netlify Forms, and analytics is cookieless Umami Cloud proxied through `/_a/` (set the website ID in `src/lib/site.ts`).

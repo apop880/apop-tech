@@ -1,0 +1,30 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../lib/site';
+---
+
+<BaseLayout title="Privacy" description="What this site measures, what it does not, and who processes it.">
+  <PageHeading title="Privacy" description="A short account of what this site does with data." />
+  <div class="page-content">
+    <div class="wrap">
+      <div class="prose">
+        <p>This is a personal site. It carries no advertising, no social embeds, and no trackers beyond the analytics described below.</p>
+
+        <h2>Analytics</h2>
+        <p>Traffic is measured with <a href="https://umami.is/privacy">Umami</a> Cloud, operated by Umami Software, Inc. The tracker is served from apop.tech and sends its request back to the same domain, so it keeps working for readers who block third-party analytics hosts.</p>
+        <p>A pageview records the page address, the referring page, browser, operating system, device type, screen size, interface language, and an approximate country. It sets no cookies and writes no identifier to your browser. Your IP address is not stored; repeat visits are grouped by an anonymous session hash that changes daily.</p>
+        <p>Because nothing is stored in your browser, there is no cookie banner. The data is used to see which posts are read and where readers arrive from, nothing more.</p>
+
+        <h2>Contact form</h2>
+        <p>The contact form is processed by <a href="https://www.netlify.com/privacy/">Netlify</a>. Your name, email address, and message reach me by email and are used only to reply. They are not added to a mailing list or passed on.</p>
+
+        <h2>Hosting</h2>
+        <p>The site is served by Netlify, which keeps standard request logs for delivery and abuse prevention. Netlify's own privacy policy covers that processing.</p>
+
+        <h2>Questions</h2>
+        <p>Write to <a href={`mailto:${site.email}`}>{site.email}</a> with any question about this page.</p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

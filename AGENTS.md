@@ -2,7 +2,7 @@
 
 ## Project direction
 
-- Keep this an Astro static site (`output: 'static'`) deployed to Netlify. No Strapi runtime, server adapter, comments, or analytics.
+- Keep this an Astro static site (`output: 'static'`) deployed to Netlify. No Strapi runtime, server adapter, or comments. The only analytics is Umami Cloud, cookieless and proxied first-party.
 - Follow the "Field Journal" design system in `DESIGN.md`, which supersedes the earlier cool-mist / Public Sans direction in the sandbox `PLAN.md`: warm chalk paper ground, harbor ink for structure, brick for attention, signal wheat for marking; Archivo for headings, navigation, labels, and dates; Source Serif 4 for anything read in sentences; date-led writing lists with fixed date columns; square corners and unblurred offset shadows; and no card grids, gradients, or fourth accent hue.
 - Maintain responsive layouts, semantic HTML, visible keyboard focus, WCAG AA contrast, and `prefers-reduced-motion` support.
 
@@ -13,6 +13,7 @@
 - `src/data/` contains migrated résumé and tag data. These are build-time files, not API calls.
 - `src/pages/posts/index.astro` renders all posts in one year-grouped list (`netlify.toml` 301-redirects legacy `/posts/1/`–`/posts/4/` to `/posts/`). `src/pages/posts/[...path].astro` generates article, topic, month, and topic/month pagination routes. `src/data/legacy-tag-page-counts.json` preserves two empty legacy tag-page URLs; don’t remove these without checking redirects.
 - The migrated post text and several structured pages are old. Ask Alex to review time-sensitive résumé and About copy before production deploy.
+- Analytics: `src/layouts/BaseLayout.astro` loads Umami Cloud only in production builds and only when `analytics.umamiWebsiteId` is set in `src/lib/site.ts`. `netlify.toml` rewrites `/_a/js/script.js` and `/_a/api/send` to Umami; the base path there and in `site.ts` must match. `/privacy/` documents the setup.
 - The Services page was removed in November 2026 while Alex is not taking freelance work. `/services/` 301-redirects to `/`, and `src/data/services.json` is gone; don’t reintroduce the section without Alex’s go-ahead.
 - The contact form uses Netlify Forms. Keep its form name and hidden `form-name` field aligned with the Netlify configuration.
 

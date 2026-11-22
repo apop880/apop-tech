@@ -1410,6 +1410,14 @@ button, input, select, textarea { font: inherit; }
   font-variant-numeric: tabular-nums;
 }
 
+.footer-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-legal a:hover { color: var(--wheat); }
+
 /* Responsive */
 
 @media (max-width: 900px) {

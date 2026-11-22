@@ -26,7 +26,7 @@ The site is a working practitioner's field notes, not a content farm: the same p
 
 - Solo operator. Alex writes posts as Markdown files and edits structured page data as local JSON; there is no editorial team or CMS workflow.
 - Content is migrated from an earlier Elder.js + Strapi site; the legacy source and completed export remain in the sibling `apop-tech-sandbox/` folder for reference only.
-- Publishing happens by committing to the repository and deploying a static build to Netlify. There is no runtime CMS, commenting system, analytics, or server rendering.
+- Publishing happens by committing to the repository and deploying a static build to Netlify. There is no runtime CMS, commenting system, or server rendering. Analytics is limited to cookieless Umami Cloud.
 - Readers often land on a single article from search, so article pages and their metadata carry most of the discovery load.
 - The site is also shown in professional contexts — a link from a résumé or a colleague's referral — where accuracy of the résumé copy matters.
 
@@ -36,11 +36,11 @@ The site is a working practitioner's field notes, not a content farm: the same p
 - Blog entries are an Astro content collection in `src/content/blog/`; the filename is the canonical slug and existing `/posts/{slug}/` URLs must be preserved.
 - `/posts/` also generates topic, month, and pagination routes. `src/data/legacy-tag-page-counts.json` preserves two empty legacy tag-page URLs; they must not be removed without checking redirects.
 - Structured page data lives in `src/data/` (résumé, tags) and is read at build time, not fetched at runtime.
-- Site pages: home, writing archive, article pages, résumé, contact, success, and 404.
+- Site pages: home, writing archive, article pages, résumé, contact, success, privacy, and 404.
 - The contact form uses Netlify Forms; its form name and hidden `form-name` field must stay aligned with the Netlify configuration.
 - The Services page is removed while Alex is not taking freelance work; `/services/` 301-redirects to the home page. Reintroduce it only with current copy and an explicit decision.
 - The migrated résumé copy dates to 2021–2022. Alex is refreshing it now; until that lands, treat the page as unverified and do not publish new or extended claims from it.
-- No analytics, comments, runtime CMS, or Netlify server adapter. Do not add them.
+- No analytics beyond Umami Cloud, no comments, no runtime CMS, no Netlify server adapter. Do not add other trackers or embeds.
 
 ## Brand Commitments
 

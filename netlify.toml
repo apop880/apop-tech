@@ -55,3 +55,18 @@
   from = "/posts/4/*"
   to = "/posts/"
   status = 301
+
+# Umami Cloud analytics, proxied first-party so tracker blocklists keyed on
+# umami.is do not drop it. Paths must match
+# analytics.umamiBasePath in src/lib/site.ts.
+[[redirects]]
+  from = "/_a/js/script.js"
+  to = "https://cloud.umami.is/script.js"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/_a/api/send"
+  to = "https://gateway.umami.is/api/send"
+  status = 200
+  force = true

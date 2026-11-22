@@ -10,6 +10,13 @@ export const site = {
   ],
 };
 
+// Umami Cloud website ID from the dashboard (Settings → Websites). Tracking stays
+// off until this is set; the ID is public and appears in the page source.
+export const analytics = {
+  umamiWebsiteId: '',
+  umamiBasePath: '/_a',
+};
+
 export const navigation = [
   { label: 'Writing', href: '/posts/' },
   { label: 'Résumé', href: '/resume/' },

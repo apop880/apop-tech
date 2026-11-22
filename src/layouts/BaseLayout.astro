@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { site } from '../lib/site';
+import { analytics, site } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -42,6 +42,15 @@ const imageUrl = new URL(image, site.origin).toString();
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{pageTitle}</title>
+    {import.meta.env.PROD && analytics.umamiWebsiteId && (
+      <script
+        is:inline
+        defer
+        src={`${analytics.umamiBasePath}/js/script.js`}
+        data-website-id={analytics.umamiWebsiteId}
+        data-host-url={analytics.umamiBasePath}
+      />
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
