@@ -1324,6 +1324,8 @@ button, input, select, textarea { font: inherit; }
   resize: vertical;
 }
 
+.form-captcha { min-height: 78px; margin-top: 0.2rem; }
+
 .form-actions { margin-top: 0.2rem; }
 
 .button {
