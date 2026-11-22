@@ -10,10 +10,11 @@
 
 - Blog entries are Astro content collection Markdown files in `src/content/blog/`. The filename is the canonical slug; preserve existing `/posts/{slug}/` URLs.
 - Frontmatter is validated in `src/content.config.ts`. Keep `title`, `description`, `pubDate`, tags, and image alt text accurate. `cover` is an optimized local asset; `coverUrl` retains the public `/uploads/...` URL for metadata.
-- `src/data/` contains migrated services, résumé, and tag data. These are build-time files, not API calls.
+- `src/data/` contains migrated résumé and tag data. These are build-time files, not API calls.
 - `src/pages/posts/index.astro` renders all posts in one year-grouped list (`netlify.toml` 301-redirects legacy `/posts/1/`–`/posts/4/` to `/posts/`). `src/pages/posts/[...path].astro` generates article, topic, month, and topic/month pagination routes. `src/data/legacy-tag-page-counts.json` preserves two empty legacy tag-page URLs; don’t remove these without checking redirects.
-- The migrated post text and several structured pages are old. Ask Alex to review time-sensitive résumé, services, and About copy before production deploy.
-- Contact and Services forms use Netlify Forms. Keep their form names and hidden `form-name` fields aligned with the Netlify configuration.
+- The migrated post text and several structured pages are old. Ask Alex to review time-sensitive résumé and About copy before production deploy.
+- The Services page was removed in November 2026 while Alex is not taking freelance work. `/services/` 301-redirects to `/`, and `src/data/services.json` is gone; don’t reintroduce the section without Alex’s go-ahead.
+- The contact form uses Netlify Forms. Keep its form name and hidden `form-name` field aligned with the Netlify configuration.
 
 ## Build and deployment
 

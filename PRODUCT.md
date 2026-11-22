@@ -10,10 +10,9 @@ web
 
 - **Primary:** readers who arrive for first-hand writing about software, data work, and home automation — often via search or a shared link, and often reading one long post.
 - **Secondary:** peers and developers who want to see how Alex approaches systems and projects.
-- **Secondary:** prospective clients evaluating Alex for web design and development work.
 - **Secondary:** recruiters and colleagues checking the résumé and professional background.
 
-All three audiences matter, with writing leading. A visitor succeeds by reading something useful, then optionally moving to the résumé, services, or contact page.
+All three audiences matter, with writing leading. A visitor succeeds by reading something useful, then optionally moving to the résumé or contact page.
 
 ## Product Purpose
 
@@ -29,21 +28,19 @@ The site is a working practitioner's field notes, not a content farm: the same p
 - Content is migrated from an earlier Elder.js + Strapi site; the legacy source and completed export remain in the sibling `apop-tech-sandbox/` folder for reference only.
 - Publishing happens by committing to the repository and deploying a static build to Netlify. There is no runtime CMS, commenting system, analytics, or server rendering.
 - Readers often land on a single article from search, so article pages and their metadata carry most of the discovery load.
-- The site is also shown in professional contexts — a link from a résumé, a message to a prospective client — where accuracy of the résumé and services copy matters.
+- The site is also shown in professional contexts — a link from a résumé or a colleague's referral — where accuracy of the résumé copy matters.
 
 ## Capabilities and Constraints
 
 - Astro static site (`output: 'static'`) deployed to Netlify; Node.js 24.22.1 LTS and npm 12.2.1 are pinned in `.nvmrc`, `package.json`, and `netlify.toml`.
 - Blog entries are an Astro content collection in `src/content/blog/`; the filename is the canonical slug and existing `/posts/{slug}/` URLs must be preserved.
 - `/posts/` also generates topic, month, and pagination routes. `src/data/legacy-tag-page-counts.json` preserves two empty legacy tag-page URLs; they must not be removed without checking redirects.
-- Structured page data lives in `src/data/` (résumé, services, tags) and is read at build time, not fetched at runtime.
-- Site pages: home, writing archive, article pages, résumé, services, contact, success, and 404.
-- Contact and services forms use Netlify Forms; their form names and hidden `form-name` fields must stay aligned with the Netlify configuration.
-- Freelance services are now narrowed to **web design and development** only. Home/small-business automation and networking/computer support are no longer current offerings.
-- The migrated résumé and services copy dates to 2021–2022. Alex is refreshing it now; until that lands, treat those pages as unverified and do not publish new or extended claims from them.
+- Structured page data lives in `src/data/` (résumé, tags) and is read at build time, not fetched at runtime.
+- Site pages: home, writing archive, article pages, résumé, contact, success, and 404.
+- The contact form uses Netlify Forms; its form name and hidden `form-name` field must stay aligned with the Netlify configuration.
+- The Services page is removed while Alex is not taking freelance work; `/services/` 301-redirects to the home page. Reintroduce it only with current copy and an explicit decision.
+- The migrated résumé copy dates to 2021–2022. Alex is refreshing it now; until that lands, treat the page as unverified and do not publish new or extended claims from it.
 - No analytics, comments, runtime CMS, or Netlify server adapter. Do not add them.
-- Open decision: whether the retired automation and networking service descriptions remain on the site as historical content or are removed entirely.
-- Open decision: the exact current services copy (scope, process, pricing language) is not yet written.
 
 ## Brand Commitments
 
@@ -56,7 +53,7 @@ The site is a working practitioner's field notes, not a content farm: the same p
 
 - 23 published posts in `src/content/blog/` (22 migrated from the CMS plus one Markdown-only post), with real dates, descriptions, tags, and cover images.
 - A real portrait at `public/images/alex2.jpg` and post imagery under `public/uploads/` and `src/content/blog/_assets/`.
-- Historical employment, education, skills, and recognition data in `src/data/resume.json`; service descriptions in `src/data/services.json`; topic names in `src/data/tags.json`.
+- Historical employment, education, skills, and recognition data in `src/data/resume.json`; topic names in `src/data/tags.json`.
 - No testimonials, client logos, case studies, press mentions, traffic figures, or performance benchmarks exist. Future work must not fabricate them.
 
 ## Product Principles

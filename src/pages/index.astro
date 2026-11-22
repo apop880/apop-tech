@@ -19,7 +19,7 @@ const years = [...new Set(entries.map((post) => post.data.pubDate.getUTCFullYear
         <span class="home-title-ink">Hi, I’m Alex<span class="home-title-mark">.</span></span>
       </h1>
       <div class="home-rule" aria-hidden="true"></div>
-      <p class="home-deck">I work in full-stack development, building data-intensive AI applications. Off the clock, I tinker with home automation, <a href="/services/">build websites</a>, and write down what I learn along the way.</p>
+      <p class="home-deck">I work in full-stack development, building data-intensive AI applications. Off the clock, I tinker with home automation, build websites, and write down what I learn along the way.</p>
       <div class="home-portrait">
         <Image src={portrait} widths={[160, 296, 444]} sizes="(max-width: 640px) 80px, 148px" alt="" loading="eager" fetchpriority="high" decoding="async" />
       </div>
@@ -90,7 +90,6 @@ const years = [...new Set(entries.map((post) => post.data.pubDate.getUTCFullYear
         </dl>
         <p class="about-links">
           <a href="/resume/">Résumé</a>
-          <a href="/services/">Services</a>
           <a href={`mailto:${site.email}`}>Email</a>
         </p>
       </div>

@@ -27,6 +27,16 @@
   status = 301
 
 [[redirects]]
+  from = "/services"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/services/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
   from = "/posts/1/*"
   to = "/posts/"
   status = 301

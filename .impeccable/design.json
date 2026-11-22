@@ -151,7 +151,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Post titles in the home log and archive, employer and service names, related links."
+        "purpose": "Post titles in the home log and archive, employer names, related links."
       },
       "body": {
         "displayName": "Body",
@@ -232,7 +232,7 @@
       "kind": "nav",
       "refersTo": "nav-link",
       "description": "Harbor bar with chalk wordmark and links; current page is wheat with a thick underline.",
-      "html": "<header class=\"ds-header\"><span class=\"ds-wordmark\">Alex Popoutsis</span><nav class=\"ds-nav\"><a href=\"#\">Writing</a><a href=\"#\">Résumé</a><a class=\"ds-nav-current\" href=\"#\" aria-current=\"page\">Services</a><a href=\"#\">Contact</a></nav></header>",
+      "html": "<header class=\"ds-header\"><span class=\"ds-wordmark\">Alex Popoutsis</span><nav class=\"ds-nav\"><a href=\"#\">Writing</a><a class=\"ds-nav-current\" href=\"#\" aria-current=\"page\">Résumé</a><a href=\"#\">Contact</a></nav></header>",
       "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 0 1.5rem; min-height: 5.2rem; background: var(--harbor, #14344a); color: var(--chalk, #f3efe4); border-bottom: 1px solid rgba(243, 239, 228, 0.28); } .ds-wordmark { font-family: var(--sans, Arial, sans-serif); font-size: 1.05rem; font-weight: 750; letter-spacing: -0.025em; color: var(--chalk, #f3efe4); } .ds-nav { display: flex; align-items: center; gap: 1.6rem; } .ds-nav a { color: var(--chalk, #f3efe4); font-family: var(--sans, Arial, sans-serif); font-size: 0.82rem; font-weight: 500; text-decoration: none; } .ds-nav a:hover { color: var(--wheat, #e0a72e); } .ds-nav a:focus-visible { outline: 3px solid var(--wheat, #e0a72e); outline-offset: 3px; } .ds-nav .ds-nav-current { color: var(--wheat, #e0a72e); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.32em; }"
     },
     {
@@ -274,7 +274,7 @@
       "name": "Footer Colophon",
       "kind": "nav",
       "description": "Quiet three-column colophon on press ink under a 4px brick rule.",
-      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-grid\"><div><a class=\"ds-footer-name\" href=\"#\">Alex Popoutsis</a><p>Writing about software, data, and home automation.</p></div><ul><li><a href=\"#\">Writing</a></li><li><a href=\"#\">Résumé</a></li><li><a href=\"#\">Services</a></li><li><a href=\"#\">Contact</a></li></ul><ul><li><a href=\"#\">contact@apop.tech</a></li><li><a href=\"#\">GitHub</a></li><li><a href=\"#\">LinkedIn</a></li><li><a href=\"#\">X (Twitter)</a></li></ul></div><p class=\"ds-footer-legal\">© 2019–2026 Alex Popoutsis</p></footer>",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-grid\"><div><a class=\"ds-footer-name\" href=\"#\">Alex Popoutsis</a><p>Writing about software, data, and home automation.</p></div><ul><li><a href=\"#\">Writing</a></li><li><a href=\"#\">Résumé</a></li><li><a href=\"#\">Contact</a></li></ul><ul><li><a href=\"#\">contact@apop.tech</a></li><li><a href=\"#\">GitHub</a></li><li><a href=\"#\">LinkedIn</a></li><li><a href=\"#\">X (Twitter)</a></li></ul></div><p class=\"ds-footer-legal\">© 2019–2026 Alex Popoutsis</p></footer>",
       "css": ".ds-footer { padding: 2.5rem 2rem 1.6rem; border-top: 4px solid var(--brick, #ad3c27); background: var(--ink, #101820); color: var(--chalk-soft, #e8e0cf); font-family: var(--sans, Arial, sans-serif); } .ds-footer-grid { display: grid; grid-template-columns: 1.4fr 0.6fr 0.8fr; gap: 2rem; } .ds-footer-name { color: var(--chalk, #f3efe4); font-size: 1.05rem; font-weight: 750; letter-spacing: -0.025em; text-decoration: none; } .ds-footer p { margin: 0.6rem 0 0; font-family: var(--serif, Georgia, serif); line-height: 1.55; } .ds-footer ul { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; } .ds-footer ul a { color: var(--chalk, #f3efe4); font-size: 0.86rem; text-decoration: none; } .ds-footer a:hover { color: var(--wheat, #e0a72e); text-decoration: underline; } .ds-footer a:focus-visible { outline: 3px solid var(--wheat, #e0a72e); outline-offset: 3px; } .ds-footer .ds-footer-legal { margin-top: 2.5rem; padding-top: 1.1rem; border-top: 1px solid rgba(232, 224, 207, 0.16); font-family: var(--sans, Arial, sans-serif); font-size: 0.78rem; font-variant-numeric: tabular-nums; }"
     }
   ],

@@ -123,7 +123,7 @@ A warm print palette: cream stock, harbor blue, brick red, and a single wheat ye
 ### Neutral
 - **Press Ink** (#101820): body text on paper, and the near-black footer ground.
 - **Field Gray** (#5f625e): metadata — dates, captions, figure notes, aside links, résumé locations.
-- **Body Gray** (#4f5757): serif secondary copy in lists, service descriptions, and prose-copy blocks.
+- **Body Gray** (#4f5757): serif secondary copy in lists and prose-copy blocks.
 - **Rule Tan** (#cec7b6): the hairline between rows, entries, and table cells.
 - **Chalk Soft** (#e8e0cf): deck copy on harbor, one step warmer and softer than full chalk.
 
@@ -143,7 +143,7 @@ A warm print palette: cream stock, harbor blue, brick red, and a single wheat ye
 ### Hierarchy
 - **Display** (800, clamp 2.3–3.4rem, line-height 0.95): the home masthead headline only, kept to two lines on desktop so the log starts inside the first viewport. Width axis 112%, tracking -0.04em; balance the lines.
 - **Headline** (800, clamp 2.3–4.4rem, line-height 0.92–0.95): page-band titles, article titles (clamp 2.2–3.8rem), the newest log entry (clamp 1.9–2.9rem), the about headline, and section heads. Width axis 108–114%, tracking -0.045em.
-- **Title** (700–800, clamp 1.15–1.55rem, line-height 1.1–1.2): post titles in the home log and archive lists, employer names, service names, related-post links.
+- **Title** (700–800, clamp 1.15–1.55rem, line-height 1.1–1.2): post titles in the home log and archive lists, employer names, related-post links.
 - **Body** (400, 1.14rem, line-height 1.78, max 42rem): article prose. Serif is the reading voice; secondary serif copy sits at 1–1.08rem with 1.55–1.72 leading, its paragraphs and lists capped at 38rem. Paragraphs and list items use `text-wrap: pretty`; headings use `text-wrap: balance`.
 - **Label** (700, 0.72–0.78rem, tracking 0.07–0.08em, uppercase for archive-aside headings and form labels): archive-aside headings, form labels. There are no eyebrow or kicker labels above headings; a page or article title stands on its own. Navigation and metadata labels stay sentence case at 0.72–0.82rem.
 - **Code** (400, 0.88rem, line-height 1.55): monospace only inside code blocks and inline code, with harbor ground and a 6px wheat left edge for blocks.
@@ -155,7 +155,7 @@ A warm print palette: cream stock, harbor blue, brick red, and a single wheat ye
 
 ## Layout
 
-The page is a stack of full-bleed horizontal bands. A band owns its background color edge to edge; content inside is constrained by the 78rem measure (`width: min(calc(100% - 3rem), 78rem)`), tightening to a 2rem gutter below 640px. Reading surfaces narrow further: 42rem for article prose, 56rem for the résumé, 58rem for services (intro and list share the column; serif copy inside caps at 38rem), 64rem for contact.
+The page is a stack of full-bleed horizontal bands. A band owns its background color edge to edge; content inside is constrained by the 78rem measure (`width: min(calc(100% - 3rem), 78rem)`), tightening to a 2rem gutter below 640px. Reading surfaces narrow further: 42rem for article prose, 56rem for the résumé, 64rem for contact.
 
 Archive and list layouts are columnar and fixed: the home log is a 9.5rem right-aligned date gutter (4.4rem below 640px) closed by a continuous 2px harbor rule that hangs from the masthead, with brick year numerals in the gutter and entries to its right; post rows are a 7.2rem date column, a flexible summary, and a 7.5rem thumbnail; résumé skill rows use a 13rem term column. Dates and years are tabular so columns align without measurement.
 

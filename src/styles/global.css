@@ -1242,29 +1242,7 @@ button, input, select, textarea { font: inherit; }
   font-size: 0.8rem;
 }
 
-/* Services */
-
-.services-intro {
-  width: min(100%, 58rem);
-  margin-inline: auto;
-}
-
-.service-list {
-  width: min(100%, 58rem);
-  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
-  border-top: 4px solid var(--harbor);
-}
-
-.service-entry {
-  padding: 2rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.service-entry h2 {
-  margin: 0 0 0.8rem;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-stretch: 106%;
-}
+/* Prose copy */
 
 .prose-copy {
   color: var(--body);
@@ -1291,19 +1269,6 @@ button, input, select, textarea { font: inherit; }
 }
 
 .prose-copy a:hover { color: var(--harbor); }
-
-.service-contact {
-  width: min(100%, 58rem);
-  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
-  padding-top: 2rem;
-  border-top: 4px solid var(--harbor);
-}
-
-.service-contact h2 {
-  margin-bottom: 0.6rem;
-  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-  font-stretch: 108%;
-}
 
 /* Contact */
 
