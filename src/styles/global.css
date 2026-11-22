@@ -227,50 +227,126 @@ button, input, select, textarea { font: inherit; }
 /* Home */
 
 .home-hero {
+  --ease-press: cubic-bezier(0.16, 1, 0.3, 1);
+  --plate-offset: 0.75rem;
+  position: relative;
   background: var(--harbor);
   color: var(--chalk);
+  padding-bottom: 4px;
+}
+
+.home-hero::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--brick);
+  transform-origin: left center;
+  animation: hero-rule-draw 540ms var(--ease-press) 100ms backwards;
 }
 
 .home-mast {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 8rem;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) 9.2rem;
+  grid-template-rows: auto auto 1fr;
   grid-template-areas:
     'title photo'
+    'rule photo'
     'deck photo';
-  column-gap: clamp(2rem, 4.5vw, 4rem);
-  padding-block: clamp(1.6rem, 3vw, 2.1rem) clamp(1.6rem, 3vw, 2.1rem);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-block: clamp(1.85rem, 3.2vw, 2.5rem) clamp(1.95rem, 3.4vw, 2.65rem);
 }
 
 .home-hero h1 {
   grid-area: title;
   max-width: 58rem;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
   color: var(--chalk);
-  font-size: clamp(2.3rem, 4vw, 3.4rem);
-  font-stretch: 112%;
+  font-size: clamp(2.8rem, 6vw, 5.1rem);
+  font-stretch: 118%;
   letter-spacing: -0.04em;
-  line-height: 0.95;
+  line-height: 0.92;
   text-wrap: balance;
+}
+
+.home-title-ink {
+  display: block;
+  animation: hero-stamp 480ms var(--ease-press) 90ms backwards;
+}
+
+.home-title-mark {
+  display: inline-block;
+  color: var(--wheat);
+  transform-origin: center bottom;
+  animation: hero-mark-strike 280ms var(--ease-press) 320ms backwards;
+}
+
+.home-rule {
+  position: relative;
+  grid-area: rule;
+  height: 3px;
+  margin-top: clamp(0.95rem, 1.5vw, 1.15rem);
+}
+
+.home-rule::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(243 239 228 / 0.28);
+  transform-origin: left center;
+  animation: hero-rule-draw 460ms var(--ease-press) 20ms backwards;
+}
+
+.home-rule::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: clamp(3rem, 6vw, 4.5rem);
+  height: 3px;
+  background: var(--wheat);
+  transform-origin: left center;
+  animation: hero-rule-draw 360ms var(--ease-press) 140ms backwards;
 }
 
 .home-deck {
   grid-area: deck;
-  max-width: 60rem;
-  margin: 0.85rem 0 0;
+  max-width: 47rem;
+  margin: clamp(0.9rem, 1.6vw, 1.15rem) 0 0;
   color: var(--chalk-soft);
   font-family: var(--serif);
-  font-size: clamp(1.1rem, 1.5vw, 1.26rem);
-  line-height: 1.5;
+  font-size: clamp(1.1rem, 1.5vw, 1.28rem);
+  line-height: 1.52;
+  animation: hero-deck-in 440ms var(--ease-press) 180ms backwards;
 }
 
 .home-deck a {
+  margin-inline: -0.08em;
+  padding-inline: 0.08em;
   color: var(--chalk);
-  text-decoration-color: var(--wheat);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 var(--wheat);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    color 180ms var(--ease-press),
+    box-shadow 220ms var(--ease-press);
 }
 
-.home-deck a:hover { color: var(--wheat); }
+.home-deck a:hover,
+.home-deck a:focus-visible {
+  color: var(--harbor);
+  box-shadow: inset 0 -1.35em 0 var(--wheat);
+}
 
 .page-actions {
   display: flex;
@@ -282,16 +358,18 @@ button, input, select, textarea { font: inherit; }
 .home-portrait {
   position: relative;
   grid-area: photo;
-  align-self: end;
-  margin: 0 0.6rem 0.6rem 0;
+  align-self: center;
+  margin: 0 var(--plate-offset) var(--plate-offset) 0;
 }
 
 .home-portrait::before {
   content: '';
   position: absolute;
   inset: 0;
-  transform: translate(0.6rem, 0.6rem);
+  transform: translate(var(--plate-offset), var(--plate-offset));
   background: var(--wheat);
+  transition: transform 280ms var(--ease-press);
+  animation: hero-plate-register 460ms var(--ease-press) 260ms backwards;
 }
 
 .home-portrait img {
@@ -299,11 +377,91 @@ button, input, select, textarea { font: inherit; }
   width: 100%;
   height: auto;
   aspect-ratio: 5 / 7;
-  border: 1px solid rgb(243 239 228 / 0.65);
+  border: 1px solid rgb(243 239 228 / 0.7);
   background: var(--chalk-soft);
   object-fit: cover;
   object-position: center;
-  filter: grayscale(1) contrast(1.04);
+  filter: grayscale(1) contrast(1.06);
+  transition:
+    transform 280ms var(--ease-press),
+    filter 320ms var(--ease-press),
+    border-color 220ms var(--ease-press);
+  animation: hero-photo-in 520ms var(--ease-press) 80ms backwards;
+}
+
+.home-portrait:hover::before {
+  transform: translate(
+    calc(var(--plate-offset) + 0.22rem),
+    calc(var(--plate-offset) + 0.22rem)
+  );
+}
+
+.home-portrait:hover img {
+  border-color: var(--chalk);
+  filter: grayscale(0) contrast(1.03);
+  transform: translate(-0.14rem, -0.14rem);
+}
+
+@keyframes hero-stamp {
+  from {
+    opacity: 0;
+    transform: translateY(108%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-mark-strike {
+  from {
+    opacity: 0;
+    transform: translateY(-0.22em) scale(1.45);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes hero-deck-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-photo-in {
+  from {
+    opacity: 0.01;
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-plate-register {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate(var(--plate-offset), var(--plate-offset));
+  }
 }
 
 .home-log {
@@ -1391,16 +1549,21 @@ button, input, select, textarea { font: inherit; }
   .footer-inner,
   .container { width: min(calc(100% - 2rem), var(--measure)); }
 
+  .home-hero { --plate-offset: 0.5rem; }
+
   .home-mast {
-    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
     grid-template-areas:
       'title title'
+      'rule rule'
       'photo deck';
-    column-gap: 1.1rem;
+    column-gap: 1.2rem;
+    padding-block: 1.45rem 1.75rem;
   }
 
-  .home-hero h1 { font-size: clamp(2rem, 8.6vw, 2.6rem); }
-  .home-portrait { align-self: start; margin-top: 1.15rem; }
+  .home-hero h1 { font-size: clamp(2.35rem, 11vw, 3.1rem); }
+  .home-portrait { align-self: start; margin-top: 0.95rem; }
   .page-band h1 { font-size: clamp(2.1rem, 8.5vw, 3.4rem); }
   .article-band h1 { font-size: clamp(2.1rem, 9vw, 3.4rem); }
 
@@ -1454,5 +1617,24 @@ button, input, select, textarea { font: inherit; }
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .home-hero::after,
+  .home-title-ink,
+  .home-title-mark,
+  .home-rule::before,
+  .home-rule::after,
+  .home-deck,
+  .home-portrait::before,
+  .home-portrait img {
+    animation: none !important;
+  }
+
+  .home-portrait:hover::before {
+    transform: translate(var(--plate-offset), var(--plate-offset));
+  }
+
+  .home-portrait:hover img {
+    transform: none;
   }
 }
