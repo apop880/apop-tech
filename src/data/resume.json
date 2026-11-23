@@ -1,7 +1,7 @@
 {
   "updated_at": "2026-11-22",
   "Location": "Greater Milwaukee, WI",
-  "Summary": "Full-stack software engineer and Lead UI Developer with over 15 years of experience spanning healthcare data platforms, business intelligence interfaces, and AI-enabled analytical applications. Combines frontend architecture (React, TypeScript, Next.js) with backend API development (Python/FastAPI, Node.js, .NET), cloud data platforms (Snowflake, AWS), and technical leadership.",
+  "Summary": "Full-stack software engineer and Lead UI Developer with over 15 years of experience spanning healthcare data platforms, business intelligence interfaces, and AI-enabled analytical applications. Combines frontend architecture (React, TypeScript) with backend API development (Python/FastAPI, Node.js), cloud platforms (AWS, Azure), and technical leadership.",
   "Education": [
     {
       "id": 1,
@@ -26,7 +26,7 @@
     {
       "id": 3,
       "Category": "AI & Analytics",
-      "Skills": "Anthropic Claude API, AI Application Development, Qlik Sense Integration, Microsoft Power BI, Tableau"
+      "Skills": "AWS AgentCore Gateway, Claude Code, AI Application Development, Qlik Sense Integration, Microsoft Power BI, Tableau"
     },
     {
       "id": 4,
@@ -93,13 +93,13 @@
           "id": 7,
           "Name": "Lead UI Developer",
           "Dates": "April 2026–Present",
-          "Description": "- Lead UI architecture and full-stack feature development across a portfolio of analytical and AI-enabled healthcare tools\n- Build modern web interfaces and backend services using React, TypeScript, Next.js, Python (FastAPI), Node.js, and .NET\n- Integrate Anthropic AI capabilities with Snowflake data pipelines and AWS cloud services to deliver interactive, data-intensive workflows\n- Guide frontend engineering standards, code quality, and cross-functional technical design following the Blue Health Intelligence acquisition"
+          "Description": "- Lead UI architecture and full-stack development across a suite of healthcare analytics and AI-focused tools using React, TypeScript, Python (FastAPI), and Node.js\n- Design and build data-intensive web interfaces backed by Snowflake and AWS services, translating complex healthcare datasets into usable workflows\n- Build middleware and integration layers via AWS AgentCore Gateway to expose agentic tooling and backend capabilities to web interfaces\n- Leverage Claude Code across multiple projects to accelerate prototyping, refactoring, and full-stack feature delivery\n- Partner with newly aligned BCBSA product, analytics, and platform teams post-acquisition to align tooling, adapt to new cloud and governance workflows, and ship greenfield analytical applications"
         },
         {
           "id": 6,
           "Name": "Senior UI Developer — Blue Health Intelligence",
           "Dates": "October 2023–April 2026",
-          "Description": "- Engineered features and ongoing maintenance for an employer healthcare business intelligence platform integrating React, TypeScript, and Qlik Sense\n- Drove sustained technical debt reduction, refactoring legacy UI architecture to improve reliability, maintainability, and developer velocity\n- Automated build, deployment, and internal engineering workflows to eliminate manual bottlenecks and standardize delivery across the team\n- Collaborated across product, analytics, and backend engineering teams on data-backed healthcare reporting applications"
+          "Description": "- Engineered features and ongoing maintenance for an employer healthcare business intelligence platform integrating React, TypeScript, .NET, and Qlik Sense\n- Drove sustained technical debt reduction, refactoring legacy UI architecture to improve reliability, maintainability, and developer velocity\n- Automated build, deployment, and internal engineering workflows to eliminate manual bottlenecks and standardize delivery across the team\n- Collaborated across product, analytics, and backend engineering teams on data-backed healthcare reporting applications"
         }
       ]
     },

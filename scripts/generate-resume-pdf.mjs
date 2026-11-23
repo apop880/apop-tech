@@ -128,11 +128,11 @@ const html = `<!doctype html>
 
       @page {
         size: letter;
-        margin: 0.42in 0 0.42in 0;
+        margin: 0.38in 0 0.38in 0;
       }
 
       @page :first {
-        margin: 0 0 0.42in 0;
+        margin: 0 0 0.38in 0;
       }
 
       * {
@@ -146,8 +146,8 @@ const html = `<!doctype html>
         background: #ffffff;
         color: var(--ink);
         font-family: var(--serif);
-        font-size: 8.7pt;
-        line-height: 1.36;
+        font-size: 8.55pt;
+        line-height: 1.34;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -156,7 +156,7 @@ const html = `<!doctype html>
       .mast {
         background: var(--harbor);
         color: var(--chalk);
-        padding: 0.3in 0.55in 0.24in;
+        padding: 0.27in 0.55in 0.22in;
         border-bottom: 3.5pt solid var(--wheat);
       }
 
@@ -211,24 +211,24 @@ const html = `<!doctype html>
       }
 
       .content {
-        padding: 0.18in 0.55in 0;
+        padding: 0.16in 0.55in 0;
       }
 
       .summary {
-        margin: 0 0 10pt;
-        padding: 1.5pt 0 1.5pt 9pt;
+        margin: 0 0 8.5pt;
+        padding: 1pt 0 1pt 9pt;
         border-left: 3pt solid var(--brick);
         color: var(--ink);
-        font-size: 8.75pt;
-        line-height: 1.38;
+        font-size: 8.6pt;
+        line-height: 1.36;
       }
 
       .section {
-        margin-top: 9.5pt;
+        margin-top: 8.5pt;
       }
       .section h2 {
-        margin: 0 0 5.5pt;
-        padding-bottom: 2.5pt;
+        margin: 0 0 5pt;
+        padding-bottom: 2pt;
         border-bottom: 1.75pt solid var(--harbor);
         font-family: var(--sans);
         font-size: 10.8pt;
@@ -288,7 +288,7 @@ const html = `<!doctype html>
       }
 
       .role {
-        margin: 4pt 0 6.5pt;
+        margin: 3.5pt 0 5.5pt;
         padding-left: 8.5pt;
         border-left: 2pt solid var(--wheat);
         break-inside: avoid;
@@ -333,7 +333,7 @@ const html = `<!doctype html>
 
       .role-body li,
       .edu-body li {
-        margin: 0 0 1.8pt;
+        margin: 0 0 1.5pt;
         color: var(--body);
       }
 
