@@ -113,7 +113,7 @@
           "id": 5,
           "Name": "Senior Data Integration Architect",
           "Dates": "July 2021–October 2023",
-          "Description": "- Managed a software development team (November 2022–October 2023), overseeing technical delivery, code quality, and career development alongside hands-on architecture work\n- Built and deployed C# / .NET REST APIs to Microsoft Azure supporting commercial life sciences data platforms\n- Designed ETL, ELT, and Master Data Management pipelines using SQL Server Integration Services (SSIS), T-SQL stored procedures, Snowflake, and PowerShell to transform, standardize, and transport data across databases, flat files, and REST APIs"
+          "Description": "- Managed a team of three software developers (November 2022–October 2023), overseeing technical delivery, code quality, and career growth alongside hands-on architecture work\n- Developed internal and client-facing web applications and business intelligence portals using React, Next.js, Qlik Sense, and Power BI\n- Refactored a full-stack web application for performance and maintainability, cutting response times by 30–50% while reducing total lines of code by 70%\n- Built C# / .NET REST APIs on Microsoft Azure and designed ETL, ELT, and Master Data Management pipelines (SQL Server/SSIS, T-SQL, Snowflake, PowerShell) ensuring data quality and governance across databases, flat files, and APIs"
         }
       ]
     },
@@ -127,13 +127,13 @@
           "id": 1,
           "Name": "Senior Support Integration Architect, Service Improvement",
           "Dates": "August 2019–July 2021",
-          "Description": "- Developed and maintained an internal web portal standardizing operational data and task management\n- Led modernization of reporting strategy using Python and Microsoft Power BI, building ETL pipelines aggregating SQL and NoSQL data sources into actionable visualizations\n- Built automation software eliminating redundant workflows across the organization, saving over 2,000 employee hours annually\n- Authored and tuned SQL performance audits to detect issues early and automate resolution across hundreds of client installations"
+          "Description": "- Built and maintained an internal web portal (React, Python, Power BI) used by several hundred employees to replace fragmented Excel and manual task-tracking workflows\n- Led reporting modernization using Python and Power BI, building ETL pipelines across SQL and NoSQL sources to eliminate 8 hours of weekly manual work and improve data consistency\n- Developed workflow automation software eliminating redundant operational tasks across the organization, saving over 2,000 employee hours annually\n- Authored and tuned client SQL performance audits across hundreds of installations, cutting runtime on the most complex queries by over 50% and automating remediation"
         },
         {
           "id": 2,
           "Name": "Senior Support Integration Architect, Client Operations",
           "Dates": "January 2015–August 2019",
-          "Description": "- Oversaw system stability and performance for an enterprise healthcare client spanning 60+ live facilities and eight production environments\n- Directed technical strategy across software upgrades, maintenance windows, and multi-team project schedules\n- Developed Python, SQL, and shell tooling to proactively identify and accelerate resolution of complex escalated production incidents"
+          "Description": "- Built a support-wide utility to securely scrub production data from newly created non-production environments, strengthening data stewardship and saving over 1,000 manual hours annually\n- Oversaw system stability, upgrades, and technical strategy for an enterprise healthcare client spanning 60+ live facilities and eight production environments\n- Developed Python, SQL, JavaScript, and shell tooling to proactively identify and resolve complex escalated internal and third-party integration issues"
         },
         {
           "id": 3,
