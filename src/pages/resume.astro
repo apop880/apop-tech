@@ -17,17 +17,30 @@ const education = await Promise.all((resumeData.Education ?? []).map(async (item
 })));
 ---
 
-<BaseLayout title="Résumé" description="Alex Popoutsis’s work experience, education, and skills.">
-  <PageHeading title="Résumé" description="Experience in data integration, software, and technical operations." />
+<BaseLayout title="Résumé" description="Alex Popoutsis’s work experience, skills, education, and recognition as a Lead UI Developer and full-stack software engineer.">
+  <PageHeading title="Résumé" description="Lead UI Developer and full-stack engineer building healthcare analytics and AI applications.">
+    <div class="page-actions">
+      <a class="resume-download" href="/alex-popoutsis-resume.pdf" download="Alex-Popoutsis-Resume.pdf">Download PDF</a>
+    </div>
+  </PageHeading>
   <div class="page-content">
     <div class="wrap resume-column">
+      {resumeData.Summary && (
+        <section class="resume-summary" aria-label="Summary">
+          <p>{resumeData.Summary}</p>
+        </section>
+      )}
+
       <section class="resume-section" aria-labelledby="experience-heading">
         <h2 id="experience-heading">Work experience</h2>
         {employers.map((employer) => (
           <section class="resume-employer-block">
             <header class="resume-employer">
-              <h3>{employer.Name}</h3>
-              <p>{employer.Location} <span aria-hidden="true">·</span> {employer.Dates}</p>
+              <div class="resume-employer-title">
+                <h3>{employer.Name}</h3>
+                {employer.Note && <p class="resume-employer-note">{employer.Note}</p>}
+              </div>
+              <p class="resume-employer-meta">{employer.Location} <span aria-hidden="true">·</span> {employer.Dates}</p>
             </header>
             {employer.roles.map((role) => (
               <article class="resume-role">
@@ -40,6 +53,13 @@ const education = await Promise.all((resumeData.Education ?? []).map(async (item
         ))}
       </section>
 
+      <section class="resume-section" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <dl>
+          {(resumeData.Skills ?? []).map((skill) => <div class="skill-row"><dt>{skill.Category}</dt><dd>{skill.Skills}</dd></div>)}
+        </dl>
+      </section>
+
       <section class="resume-section" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
         {education.map((item) => (
@@ -49,13 +69,6 @@ const education = await Promise.all((resumeData.Education ?? []).map(async (item
             <div class="prose-copy" set:html={item.descriptionHtml} />
           </article>
         ))}
-      </section>
-
-      <section class="resume-section" aria-labelledby="skills-heading">
-        <h2 id="skills-heading">Skills</h2>
-        <dl>
-          {(resumeData.Skills ?? []).map((skill) => <div class="skill-row"><dt>{skill.Category}</dt><dd>{skill.Skills}</dd></div>)}
-        </dl>
       </section>
 
       <section class="resume-section" aria-labelledby="recognition-heading">

@@ -1,8 +1,7 @@
 {
-  "id": 1,
-  "published_at": "2021-05-10T04:48:06.071Z",
-  "created_at": "2021-05-10T04:19:59.943Z",
-  "updated_at": "2021-10-24T06:22:18.665Z",
+  "updated_at": "2026-11-22",
+  "Location": "Greater Milwaukee, WI",
+  "Summary": "Full-stack software engineer and Lead UI Developer with over 15 years of experience spanning healthcare data platforms, business intelligence interfaces, and AI-enabled analytical applications. Combines frontend architecture (React, TypeScript, Next.js) with backend API development (Python/FastAPI, Node.js, .NET), cloud data platforms (Snowflake, AWS), and technical leadership.",
   "Education": [
     {
       "id": 1,
@@ -16,49 +15,44 @@
   "Skills": [
     {
       "id": 1,
-      "Category": "Programming Languages",
-      "Skills": "C#, Python, JavaScript, SQL, Bash Scripting, HTML/CSS, Java"
+      "Category": "Frontend & UI",
+      "Skills": "React, TypeScript, Next.js, JavaScript, Svelte, HTML/CSS"
     },
     {
       "id": 2,
-      "Category": "Databases",
-      "Skills": "MS SQL Server, PostgreSQL, Oracle SQL, MySQL, Vertica, Elasticsearch, Redis, Snowflake"
+      "Category": "Backend & APIs",
+      "Skills": "Python, FastAPI, Node.js, C# / .NET, REST APIs, GraphQL, Flask"
     },
     {
       "id": 3,
-      "Category": "Web Development",
-      "Skills": "Svelte, React, jQuery, Bootstrap, Flask, NodeJS, REST APIs, GraphQL, Static Site Generation, Content Management Systems, Nginx"
+      "Category": "AI & Analytics",
+      "Skills": "Anthropic Claude API, AI Application Development, Qlik Sense Integration, Microsoft Power BI, Tableau"
     },
     {
       "id": 4,
-      "Category": "Reporting",
-      "Skills": "Microsoft PowerBI, Tableau, Microsoft Excel"
+      "Category": "Data & Databases",
+      "Skills": "Snowflake, SQL Server (T-SQL / SSIS), PostgreSQL, Oracle SQL, MySQL, Redis, Elasticsearch, ETL / Master Data Management"
     },
     {
       "id": 5,
-      "Category": "Virtualization/Containers",
-      "Skills": "Proxmox, Docker, VirtualBox"
+      "Category": "Cloud & Infrastructure",
+      "Skills": "AWS, Microsoft Azure, Docker, Linux/Unix, Git, Bash, PowerShell, Process Automation"
     },
     {
       "id": 6,
-      "Category": "Other Software/Technologies",
-      "Skills": "Microsoft Azure, Windows, Linux/Unix, Git, Jira, MQTT, YAML"
-    },
-    {
-      "id": 7,
-      "Category": "Computer Hardware",
-      "Skills": "Building and upgrading computers, Networking hardware, Microcontrollers, Z-Wave, Zigbee"
-    },
-    {
-      "id": 8,
-      "Category": "Other Skills",
-      "Skills": "Consulting, Client Support, Project Management, Software Implementation, HL7 Integration"
+      "Category": "Domain & Leadership",
+      "Skills": "Technical Leadership, Engineering Management, Healthcare Data & Analytics, HL7 Integration, Software Implementation"
     }
   ],
   "Recognition": [
     {
+      "id": 7,
+      "Award": "Trinity Commercial Data Solutions Annual Value Award",
+      "Date": "January 2022"
+    },
+    {
       "id": 6,
-      "Award": "Trinity Commercial Data Solutions Value Award",
+      "Award": "Trinity Commercial Data Solutions Monthly Value Award",
       "Date": "October 2021"
     },
     {
@@ -79,7 +73,7 @@
     {
       "id": 2,
       "Award": "Multiple Cerner Support Life Saver Awards",
-      "Date": "January 2015-July 2021"
+      "Date": "January 2015–July 2021"
     },
     {
       "id": 3,
@@ -89,16 +83,37 @@
   ],
   "Employer": [
     {
+      "id": 3,
+      "Name": "Blue Cross Blue Shield Association",
+      "Note": "Acquired Blue Health Intelligence in April 2026",
+      "Location": "Chicago, IL (Remote)",
+      "Dates": "October 2023–Present",
+      "Roles": [
+        {
+          "id": 7,
+          "Name": "Lead UI Developer",
+          "Dates": "April 2026–Present",
+          "Description": "- Lead UI architecture and full-stack feature development across a portfolio of analytical and AI-enabled healthcare tools\n- Build modern web interfaces and backend services using React, TypeScript, Next.js, Python (FastAPI), Node.js, and .NET\n- Integrate Anthropic AI capabilities with Snowflake data pipelines and AWS cloud services to deliver interactive, data-intensive workflows\n- Guide frontend engineering standards, code quality, and cross-functional technical design following the Blue Health Intelligence acquisition"
+        },
+        {
+          "id": 6,
+          "Name": "Senior UI Developer — Blue Health Intelligence",
+          "Dates": "October 2023–April 2026",
+          "Description": "- Engineered features and ongoing maintenance for an employer healthcare business intelligence platform integrating React, TypeScript, and Qlik Sense\n- Drove sustained technical debt reduction, refactoring legacy UI architecture to improve reliability, maintainability, and developer velocity\n- Automated build, deployment, and internal engineering workflows to eliminate manual bottlenecks and standardize delivery across the team\n- Collaborated across product, analytics, and backend engineering teams on data-backed healthcare reporting applications"
+        }
+      ]
+    },
+    {
       "id": 2,
       "Name": "Trinity Life Sciences",
-      "Location": "Boston, MA",
-      "Dates": "July 2021-Present",
+      "Location": "Waltham, MA (Remote)",
+      "Dates": "July 2021–October 2023",
       "Roles": [
         {
           "id": 5,
           "Name": "Senior Data Integration Architect",
-          "Dates": "July 2021-Present",
-          "Description": "- Develop REST APIs in C# and deploy to Microsoft Azure\n- Create ETL and Master Data Management processes using SQL Server Integration Services, T-SQL stored procedures, and PowerShell to transform, standardize, and transport data from a variety of database, flat file, or REST API sources"
+          "Dates": "July 2021–October 2023",
+          "Description": "- Managed a software development team (November 2022–October 2023), overseeing technical delivery, code quality, and career development alongside hands-on architecture work\n- Built and deployed C# / .NET REST APIs to Microsoft Azure supporting commercial life sciences data platforms\n- Designed ETL, ELT, and Master Data Management pipelines using SQL Server Integration Services (SSIS), T-SQL stored procedures, Snowflake, and PowerShell to transform, standardize, and transport data across databases, flat files, and REST APIs"
         }
       ]
     },
@@ -106,31 +121,31 @@
       "id": 1,
       "Name": "Cerner Corporation",
       "Location": "Kansas City, MO",
-      "Dates": "September 2010-July 2021",
+      "Dates": "September 2010–July 2021",
       "Roles": [
         {
           "id": 1,
           "Name": "Senior Support Integration Architect, Service Improvement",
-          "Dates": "August 2019-July 2021",
-          "Description": "- Developed and maintained internal web portal for standardizing data and task management\n- Led effort to modernize reporting strategy using Python and Microsoft Power BI, by creating ETL pipelines to take data from multiple SQL and NoSQL databases and aggregate it into actionable data and visualizations\n- Developed software to eliminate redundant or repetitive tasks across the organization, creating annualized time savings of over 2000 employee hours\n- Created and refined performance of SQL audits to measure client system performance, identify potential issues, and automate resolution across hundreds of client installations"
+          "Dates": "August 2019–July 2021",
+          "Description": "- Developed and maintained an internal web portal standardizing operational data and task management\n- Led modernization of reporting strategy using Python and Microsoft Power BI, building ETL pipelines aggregating SQL and NoSQL data sources into actionable visualizations\n- Built automation software eliminating redundant workflows across the organization, saving over 2,000 employee hours annually\n- Authored and tuned SQL performance audits to detect issues early and automate resolution across hundreds of client installations"
         },
         {
           "id": 2,
           "Name": "Senior Support Integration Architect, Client Operations",
-          "Dates": "January 2015-August 2019",
-          "Description": "- Monitored stability and performance for a large client with over 60 live facilities and eight production environments\n- Managed technical strategy, including coordination of project, maintenance, and software upgrade timetables\n- Developed software solutions using Python, SQL, and shell scripts to proactively or more quickly address potential issues\n- Resolved complex escalated client issues"
+          "Dates": "January 2015–August 2019",
+          "Description": "- Oversaw system stability and performance for an enterprise healthcare client spanning 60+ live facilities and eight production environments\n- Directed technical strategy across software upgrades, maintenance windows, and multi-team project schedules\n- Developed Python, SQL, and shell tooling to proactively identify and accelerate resolution of complex escalated production incidents"
         },
         {
           "id": 3,
           "Name": "Consulting Integration Architect",
-          "Dates": "January 2014-January 2015",
-          "Description": "- Directed technical implementation plan for multiple facility implementations, coordinating timing and strategy between Cerner, the hospital, and numerous integrated third-party vendors\n- Oversaw the creation of Integration Test plans, and validated the accuracy and completeness of plans\n- Managed project infrastructure strategy and code installation strategy for one production environment and three non-production environments, with multiple overlapping projects\n- Provided technical leadership for demos at client and Integration Testing events \n"
+          "Dates": "January 2014–January 2015",
+          "Description": "- Directed technical implementation plans across multi-facility hospital rollouts, coordinating Cerner teams, client stakeholders, and integrated third-party clinical vendors\n- Oversaw creation and validation of end-to-end Integration Test plans and provided technical leadership during client testing and demos\n- Managed environment, infrastructure, and code installation strategy across production and non-production environments with overlapping project timelines"
         },
         {
           "id": 4,
           "Name": "Delivery Consultant",
-          "Dates": "September 2010-January 2014",
-          "Description": "- Primary owner of pharmacy solution build for over 10 facilities within two large health systems\n- Supported Cerner Millennium implementations for over 40 inpatient facilities\n- Developed software to automate complex, repetitive build processes in SQL and to audit build quality"
+          "Dates": "September 2010–January 2014",
+          "Description": "- Owned inpatient pharmacy solution build for 10+ facilities across two large health systems and supported Cerner Millennium implementations for 40+ inpatient facilities\n- Built SQL automation and quality-audit scripts to eliminate repetitive manual configuration work during aggressive implementation timelines"
         }
       ]
     }

@@ -39,7 +39,7 @@ The site is a working practitioner's field notes, not a content farm: the same p
 - Site pages: home, writing archive, article pages, résumé, contact, success, privacy, and 404.
 - The contact form uses Netlify Forms; its form name and hidden `form-name` field must stay aligned with the Netlify configuration.
 - The Services page is removed while Alex is not taking freelance work; `/services/` 301-redirects to the home page. Reintroduce it only with current copy and an explicit decision.
-- The migrated résumé copy dates to 2021–2022. Alex is refreshing it now; until that lands, treat the page as unverified and do not publish new or extended claims from it.
+- Résumé data in `src/data/resume.json` was updated in November 2026; `npm run resume:pdf` regenerates the downloadable `public/alex-popoutsis-resume.pdf` from it.
 - No analytics beyond Umami Cloud, no comments, no runtime CMS, no Netlify server adapter. Do not add other trackers or embeds.
 
 ## Brand Commitments

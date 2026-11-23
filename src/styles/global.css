@@ -1103,6 +1103,47 @@ button, input, select, textarea { font: inherit; }
   margin-inline: auto;
 }
 
+.resume-download {
+  display: inline-block;
+  border: 2px solid var(--chalk);
+  padding: 0.65rem 1.05rem;
+  background: var(--harbor);
+  color: var(--chalk);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0.4rem 0.4rem 0 var(--wheat);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.page-actions .resume-download {
+  color: var(--chalk);
+  text-decoration: none;
+}
+
+.page-actions .resume-download:hover,
+.resume-download:hover {
+  background: var(--brick);
+  border-color: var(--brick);
+  color: var(--chalk);
+}
+
+.resume-summary {
+  margin: 0 0 clamp(2.25rem, 4.5vw, 3.25rem);
+  padding-left: 1.2rem;
+  border-left: 4px solid var(--brick);
+}
+
+.resume-summary p {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.68;
+}
+
 .resume-section + .resume-section { margin-top: clamp(3rem, 6vw, 4.5rem); }
 
 .resume-section > h2 {
@@ -1125,7 +1166,7 @@ button, input, select, textarea { font: inherit; }
   border-top: 2px solid var(--harbor);
 }
 
-.resume-employer-block:first-child .resume-employer {
+.resume-employer-block:first-of-type .resume-employer {
   padding-top: 0;
   border-top: 0;
 }
@@ -1135,11 +1176,20 @@ button, input, select, textarea { font: inherit; }
   font-stretch: 105%;
 }
 
-.resume-employer p {
+.resume-employer-meta {
   margin: 0;
   color: var(--muted);
   font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+.resume-employer-note {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.94rem;
+  line-height: 1.45;
 }
 
 .resume-role {
@@ -1159,6 +1209,7 @@ button, input, select, textarea { font: inherit; }
   color: var(--brick);
   font-size: 0.8rem;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .resume-entry {
@@ -1533,7 +1584,7 @@ button, input, select, textarea { font: inherit; }
   .log-more { padding-left: calc(var(--log-gutter) + 1rem); }
 
   .resume-employer { grid-template-columns: 1fr; }
-  .resume-employer p { text-align: left; }
+  .resume-employer-meta { text-align: left; }
   .skill-row { grid-template-columns: 1fr; gap: 0.35rem; }
 
   .article-band-foot {
