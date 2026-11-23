@@ -1,8 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../lib/content';
 import { navigation, site } from '../lib/site';
 
-const posts = await getCollection('blog');
+const posts = await getPublishedPosts();
 const firstYear = Math.min(...posts.map((post) => post.data.pubDate.getUTCFullYear()));
 const year = new Date().getFullYear();
 const years = Number.isFinite(firstYear) && firstYear < year ? `${firstYear}–${year}` : `${year}`;

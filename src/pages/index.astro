@@ -1,12 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import portrait from '../assets/alex2.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDate, sortPosts, tagName } from '../lib/content';
+import { formatDate, getPublishedPosts, tagName } from '../lib/content';
 import { site } from '../lib/site';
 
-const posts = sortPosts(await getCollection('blog'));
+const posts = await getPublishedPosts();
 const entries = posts.slice(0, 8);
 const newest = entries[0];
 const years = [...new Set(entries.map((post) => post.data.pubDate.getUTCFullYear()))];

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Writing Studio — apop.tech</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="studio-bar">
+      <div class="studio-bar-left">
+        <span class="studio-brand">apop.tech</span>
+        <span class="studio-brand-sep" aria-hidden="true">/</span>
+        <span class="studio-brand-sub">Writing Studio</span>
+        <span id="dirty-indicator" class="status-pill" aria-live="polite">Unsaved new post</span>
+      </div>
+      <div class="studio-bar-actions">
+        <button id="btn-open-posts" type="button" class="btn btn-bar">Posts <span id="post-count" class="count-num"></span></button>
+        <button id="btn-new-post" type="button" class="btn btn-bar">New post</button>
+        <div class="view-toggle" role="tablist" aria-label="Editor view">
+          <button id="tab-rich" type="button" role="tab" aria-selected="true" class="tab-btn is-active">Rich text</button>
+          <button id="tab-markdown" type="button" role="tab" aria-selected="false" class="tab-btn">Markdown</button>
+        </div>
+        <button id="btn-save-draft" type="button" class="btn btn-wheat">Save draft</button>
+        <button id="btn-save-publish" type="button" class="btn btn-brick">Save &amp; publish</button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <main class="studio-main">
+      <!-- Frontmatter Template -->
+      <section class="frontmatter-section" aria-labelledby="fm-heading">
+        <div class="studio-wrap">
+          <div class="fm-header-row">
+            <h1 id="fm-heading" class="visually-hidden">Post metadata</h1>
+            <div class="fm-title-block">
+              <label for="fm-title" class="field-label">Title</label>
+              <input id="fm-title" type="text" class="title-input" placeholder="Post title" autocomplete="off" />
+            </div>
+            <div class="fm-status-block">
+              <label class="field-label" for="fm-draft">Status</label>
+              <label class="toggle-box" for="fm-draft">
+                <input id="fm-draft" type="checkbox" checked />
+                <span id="fm-draft-label">Draft (hidden in production build)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="fm-desc-block">
+            <label for="fm-description" class="field-label">Description <span class="label-hint">Shown in listings, article deck, and search results</span></label>
+            <textarea id="fm-description" class="desc-input" rows="2" placeholder="One or two concise sentences describing the post."></textarea>
+          </div>
+
+          <div class="fm-grid">
+            <div class="field">
+              <label for="fm-slug" class="field-label">Slug (URL)</label>
+              <div class="slug-row">
+                <span class="slug-prefix">/posts/</span>
+                <input id="fm-slug" type="text" placeholder="my-post-slug" autocomplete="off" />
+                <span class="slug-suffix">/</span>
+              </div>
+              <p class="field-help" id="slug-help">File: <code>src/content/blog/<span id="slug-file-preview">new-post</span>.md</code></p>
+            </div>
+
+            <div class="field">
+              <label for="fm-pubDate" class="field-label">Publish date</label>
+              <input id="fm-pubDate" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="fm-updatedDate" class="field-label">Updated date <span class="label-hint">Optional</span></label>
+              <input id="fm-updatedDate" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="fm-canonicalURL" class="field-label">Canonical URL <span class="label-hint">Optional</span></label>
+              <input id="fm-canonicalURL" type="url" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="fm-lower-grid">
+            <!-- Tags -->
+            <div class="field fm-tags-field">
+              <span class="field-label">Tags</span>
+              <div id="tags-list" class="tags-picker" role="group" aria-label="Post tags"></div>
+              <div class="tag-add-row">
+                <input id="new-tag-input" type="text" placeholder="Add new topic tag…" aria-label="New tag name" />
+                <button id="btn-add-tag" type="button" class="btn btn-secondary">Add tag</button>
+              </div>
+            </div>
+
+            <!-- Cover Image -->
+            <div class="field fm-cover-field">
+              <div class="cover-label-row">
+                <span class="field-label">Cover image <span class="label-hint">Optional — auto-copied to <code>_assets/</code> and <code>/uploads/</code></span></span>
+                <label class="inline-check" for="fm-hideCover">
+                  <input id="fm-hideCover" type="checkbox" />
+                  <span>Hide cover on article page</span>
+                </label>
+              </div>
+
+              <div id="cover-dropzone" class="cover-dropzone" tabindex="0">
+                <div id="cover-empty" class="cover-empty">
+                  <p>Drop a cover image here, or choose one below.</p>
+                  <div class="cover-actions">
+                    <label class="btn btn-secondary file-btn">
+                      Upload image
+                      <input id="cover-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden />
+                    </label>
+                    <button id="btn-pick-cover" type="button" class="btn btn-secondary">Pick existing</button>
+                  </div>
+                </div>
+                <div id="cover-preview-wrap" class="cover-preview-wrap" hidden>
+                  <img id="cover-preview-img" src="" alt="" />
+                  <div class="cover-preview-meta">
+                    <code id="cover-path-label"></code>
+                    <div class="cover-actions">
+                      <label class="btn btn-secondary btn-sm file-btn">
+                        Replace
+                        <input id="cover-replace-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden />
+                      </label>
+                      <button id="btn-pick-cover-2" type="button" class="btn btn-secondary btn-sm">Pick existing</button>
+                      <button id="btn-clear-cover" type="button" class="btn btn-ghost btn-sm">Remove</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cover-alt-row">
+                <label for="fm-coverAlt" class="field-label">Cover alt text</label>
+                <input id="fm-coverAlt" type="text" placeholder="Describe the cover image for screen readers" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editor Surface -->
+      <section class="editor-section" aria-label="Post content">
+        <div class="toolbar-band" id="rich-toolbar-band">
+          <div class="studio-wrap toolbar" role="toolbar" aria-label="Formatting">
+            <div class="tb-group">
+              <button type="button" class="tb-btn" data-cmd="heading2" title="Heading 2">H2</button>
+              <button type="button" class="tb-btn" data-cmd="heading3" title="Heading 3">H3</button>
+              <button type="button" class="tb-btn" data-cmd="heading4" title="Heading 4">H4</button>
+            </div>
+            <div class="tb-sep" aria-hidden="true"></div>
+            <div class="tb-group">
+              <button type="button" class="tb-btn" data-cmd="bold" title="Bold (Ctrl/Cmd+B)"><strong>B</strong></button>
+              <button type="button" class="tb-btn" data-cmd="italic" title="Italic (Ctrl/Cmd+I)"><em>I</em></button>
+              <button type="button" class="tb-btn" data-cmd="strike" title="Strikethrough"><s>S</s></button>
+              <button type="button" class="tb-btn" data-cmd="code" title="Inline code"><code>&lt;/&gt;</code></button>
+            </div>
+            <div class="tb-sep" aria-hidden="true"></div>
+            <div class="tb-group">
+              <button type="button" class="tb-btn" data-cmd="bulletList" title="Bullet list">• List</button>
+              <button type="button" class="tb-btn" data-cmd="orderedList" title="Numbered list">1. List</button>
+              <button type="button" class="tb-btn" data-cmd="blockquote" title="Blockquote">“Quote”</button>
+              <button type="button" class="tb-btn" data-cmd="codeBlock" title="Code block">Code block</button>
+              <button type="button" class="tb-btn" data-cmd="horizontalRule" title="Divider">Rule</button>
+            </div>
+            <div class="tb-sep" aria-hidden="true"></div>
+            <div class="tb-group">
+              <button type="button" class="tb-btn tb-accent" id="btn-insert-link" title="Insert or edit link (Ctrl/Cmd+K)">Link</button>
+              <button type="button" class="tb-btn tb-accent" id="btn-insert-image" title="Insert inline image">Image</button>
+            </div>
+            <div class="tb-spacer"></div>
+            <div class="tb-group">
+              <button type="button" class="tb-btn" data-cmd="undo" title="Undo">Undo</button>
+              <button type="button" class="tb-btn" data-cmd="redo" title="Redo">Redo</button>
+            </div>
+            <span id="word-count" class="word-count">0 words</span>
+          </div>
+        </div>
+
+        <div class="studio-wrap editor-canvas-wrap">
+          <div id="rich-pane" class="rich-pane">
+            <div id="editor-surface" class="prose editor-surface"></div>
+            <p class="editor-foot-hint">Tip: paste or drag-and-drop images directly into the writing area to upload them into <code>/uploads/</code>. Press <kbd>Ctrl/Cmd + S</kbd> to save, <kbd>Ctrl/Cmd + K</kbd> to add a link.</p>
+          </div>
+
+          <div id="markdown-pane" class="markdown-pane" hidden>
+            <div class="md-pane-bar">
+              <span>Live Markdown output (editable — switching back to Rich text syncs your edits)</span>
+              <button id="btn-copy-md" type="button" class="btn btn-secondary btn-sm">Copy full file</button>
+            </div>
+            <div class="md-split">
+              <div class="md-col">
+                <label class="field-label" for="md-body-textarea">Markdown body</label>
+                <textarea id="md-body-textarea" class="md-textarea" spellcheck="true"></textarea>
+              </div>
+              <div class="md-col">
+                <span class="field-label">Complete .md file preview (with frontmatter)</span>
+                <pre id="md-full-preview" class="md-full-preview"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Posts Drawer -->
+    <dialog id="posts-dialog" class="studio-dialog studio-dialog-wide">
+      <div class="dialog-head">
+        <h2>Existing posts</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Close</button>
+      </div>
+      <div class="dialog-body">
+        <input id="posts-search" type="search" class="dialog-search" placeholder="Filter by title, slug, or tag…" />
+        <ul id="posts-list" class="posts-list"></ul>
+      </div>
+    </dialog>
+
+    <!-- Link Dialog -->
+    <dialog id="link-dialog" class="studio-dialog">
+      <form id="link-form" method="dialog">
+        <div class="dialog-head">
+          <h2>Insert link</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Close</button>
+        </div>
+        <div class="dialog-body form-stack">
+          <div class="field">
+            <label for="link-text" class="field-label">Link text</label>
+            <input id="link-text" type="text" placeholder="Leave blank to use selected text or URL" />
+          </div>
+          <div class="field">
+            <label for="link-url" class="field-label">URL</label>
+            <input id="link-url" type="text" placeholder="https://example.com or /posts/other-post/" required />
+          </div>
+          <div class="field">
+            <label for="link-internal-select" class="field-label">Or link to one of your existing posts</label>
+            <select id="link-internal-select">
+              <option value="">— Choose a post —</option>
+            </select>
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button id="btn-remove-link" type="button" class="btn btn-ghost" hidden>Remove link</button>
+          <div class="dialog-foot-right">
+            <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+            <button type="submit" class="btn btn-primary">Apply link</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Image Dialog (Inline or Cover picker) -->
+    <dialog id="image-dialog" class="studio-dialog studio-dialog-wide">
+      <div class="dialog-head">
+        <h2 id="image-dialog-title">Insert image</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-dialog>Close</button>
+      </div>
+      <div class="dialog-body">
+        <div class="image-dialog-tabs" role="tablist">
+          <button type="button" class="tab-btn-light is-active" data-img-tab="upload">Upload file</button>
+          <button type="button" class="tab-btn-light" data-img-tab="library">Existing media</button>
+          <button type="button" class="tab-btn-light" data-img-tab="url" id="img-tab-url-btn">Image URL</button>
+        </div>
+
+        <div id="img-panel-upload" class="img-panel">
+          <div id="modal-upload-drop" class="upload-drop">
+            <p>Drop an image file here, or click to choose from disk.</p>
+            <label class="btn btn-primary file-btn">
+              Choose image file
+              <input id="modal-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden />
+            </label>
+            <p id="modal-upload-status" class="field-help"></p>
+          </div>
+        </div>
+
+        <div id="img-panel-library" class="img-panel" hidden>
+          <input id="media-search" type="search" class="dialog-search" placeholder="Filter existing uploads and images…" />
+          <div id="media-grid" class="media-grid"></div>
+        </div>
+
+        <div id="img-panel-url" class="img-panel" hidden>
+          <div class="field">
+            <label for="img-url-input" class="field-label">Image URL</label>
+            <input id="img-url-input" type="text" placeholder="/uploads/photo.jpg or https://..." />
+          </div>
+        </div>
+
+        <div id="img-alt-section" class="form-stack img-alt-section">
+          <div class="field">
+            <label for="img-alt-input" class="field-label">Alt text <span class="label-hint">Describe what the image shows</span></label>
+            <input id="img-alt-input" type="text" placeholder="Example: Screenshot of the Home Assistant automation editor" />
+          </div>
+          <div id="img-selected-preview" class="img-selected-preview" hidden>
+            <img id="img-selected-thumb" src="" alt="" />
+            <code id="img-selected-url"></code>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <span></span>
+        <div class="dialog-foot-right">
+          <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+          <button id="btn-confirm-image" type="button" class="btn btn-primary" disabled>Insert image</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

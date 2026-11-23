@@ -1,12 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import PageHeading from '../../components/PageHeading.astro';
 import PostList from '../../components/PostList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { monthGroups, sortPosts } from '../../lib/content';
+import { getPublishedPosts, monthGroups } from '../../lib/content';
 import tags from '../../data/tags.json';
 
-const posts = sortPosts(await getCollection('blog'));
+const posts = await getPublishedPosts();
 const topicTags = [...tags].sort((a, b) => a.name.localeCompare(b.name));
 const months = monthGroups(posts);
 ---

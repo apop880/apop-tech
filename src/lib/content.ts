@@ -1,4 +1,4 @@
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import tagData from '../data/tags.json';
 
 export const postsPerPage = 5;
@@ -8,6 +8,11 @@ const tagsBySlug = new Map(tagData.map((tag) => [tag.slug, tag]));
 
 export function sortPosts(posts: BlogPost[]): BlogPost[] {
   return [...posts].sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+}
+
+export async function getPublishedPosts(): Promise<BlogPost[]> {
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  return sortPosts(posts);
 }
 
 export function tagName(slug: string): string {

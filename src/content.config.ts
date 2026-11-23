@@ -15,6 +15,7 @@ const blog = defineCollection({
     coverAlt: z.string().optional(),
     hideCover: z.boolean().default(false),
     canonicalURL: z.string().optional(),
+    draft: z.boolean().default(false),
   }),
 });
 
