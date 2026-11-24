@@ -12,7 +12,7 @@ const isCurrent = (href: string) => href === '/posts/' ? path.startsWith('/posts
       {navigation.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
     <details class="mobile-nav">
-      <summary>Menu</summary>
+      <summary>Menu<span class="menu-mark" aria-hidden="true"></span></summary>
       <nav aria-label="Mobile navigation">
         {navigation.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
       </nav>
@@ -24,7 +24,36 @@ const isCurrent = (href: string) => href === '/posts/' ? path.startsWith('/posts
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
 
   if (menu) {
-    const close = () => menu.removeAttribute('open');
+    const summary = menu.querySelector('summary');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let closeTimer: number | undefined;
+
+    const open = () => {
+      window.clearTimeout(closeTimer);
+      menu.classList.remove('is-closing');
+      menu.open = true;
+    };
+
+    const close = () => {
+      if (!menu.open || menu.classList.contains('is-closing')) return;
+
+      if (reduceMotion.matches) {
+        menu.open = false;
+        return;
+      }
+
+      menu.classList.add('is-closing');
+      closeTimer = window.setTimeout(() => {
+        menu.open = false;
+        menu.classList.remove('is-closing');
+      }, 160);
+    };
+
+    summary?.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (menu.open && !menu.classList.contains('is-closing')) close();
+      else open();
+    });
 
     document.addEventListener('pointerdown', (event) => {
       if (menu.open && event.target instanceof Node && !menu.contains(event.target)) close();
@@ -33,7 +62,7 @@ const isCurrent = (href: string) => href === '/posts/' ? path.startsWith('/posts
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && menu.open) {
         close();
-        menu.querySelector('summary')?.focus();
+        summary?.focus();
       }
     });
 

@@ -209,7 +209,7 @@ There are no cards. Repeated items are rows in a ruled list: a 2px harbor rule o
 ### Navigation
 - **Desktop:** harbor bar with a minimum height of 5.2rem and a 1px chalk rule at 28% opacity along the bottom. The wordmark is chalk Archivo at 1.05rem/750, width axis 108%, tracking -0.025em.
 - **Links:** chalk at 0.82rem/500, no underline; hover turns wheat; the current page is wheat with a 3px underline at 0.32em offset.
-- **Mobile (≤720px):** a native `details`/`summary` control reading "Menu", with a chalk panel, 2px harbor border, and the wheat menu block. Links stack in harbor text with rule-tan separators; the current page is brick.
+- **Mobile (≤720px):** a native `details`/`summary` control reading "Menu", with a chalk panel, 2px harbor border, and the wheat menu block. Links stack in harbor text with rule-tan separators; the current page is brick. A 2px wheat plus mark follows the label; opening turns its vertical stroke a quarter turn into a minus while the panel fades and drops 0.4rem into place (220ms expo; exits in 150ms). Reduced motion swaps both states instantly.
 
 ### Footer (Colophon)
 A quiet colophon, not a call to action. Press-ink ground under a 4px brick rule; three columns: the chalk wordmark with the site description in chalk-soft serif, the site navigation, and the email plus social links (chalk Archivo at 0.86rem, wheat underline on hover). A chalk-soft hairline at 16% opacity separates the copyright line, which spans the first post's year to the build year in tabular numerals. Collapses to two columns at 900px with the identity block spanning both.
