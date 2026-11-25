@@ -1,6 +1,6 @@
 # apop.tech
 
-Personal website rebuilt with Astro and local Markdown/data files. The site is generated as static HTML and deploys to Netlify; the production build does not contact Strapi.
+Personal website rebuilt with Astro and local Markdown/data files. The site is generated as static HTML and deploys to Netlify.
 
 ## Development
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Before opening a pull request or deploying:
+Before deploying:
 
 ```sh
 npm run check
@@ -39,6 +39,4 @@ npm run write
 - Uploads inline images to `public/uploads/` and cover images to both `src/content/blog/_assets/` (Astro optimization) and `public/uploads/` (Open Graph metadata).
 - Posts saved with `draft: true` appear in `npm run dev` for local preview and are excluded from `npm run build`.
 
-The first migration includes 22 published Strapi posts and one Markdown-only post. Some résumé details date to 2021–2022 and should be reviewed before production launch. The legacy source/export archive is preserved in the sibling `apop-tech-sandbox/` folder.
-
-The Services page is currently removed; `/services/` redirects to the home page. There is no runtime CMS or commenting system. The contact form uses Netlify Forms, and analytics is cookieless Umami Cloud proxied through `/_a/` (set the website ID in `src/lib/site.ts`).
+The contact form uses Netlify Forms, and analytics is cookieless Umami Cloud proxied through `/_a/` (set the website ID in `src/lib/site.ts`).
