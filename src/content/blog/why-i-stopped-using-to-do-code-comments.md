@@ -6,6 +6,7 @@ tags:
   - "programming"
 cover: "./_assets/no_comments_006d9dc102.png"
 coverUrl: "/uploads/no_comments_006d9dc102.png"
+coverAlt: 'Green monospace text reading "//TO-DO: Stop Doing This" on a dark background'
 hideCover: false
 ---
 

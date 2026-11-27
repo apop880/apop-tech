@@ -21,7 +21,7 @@ Instead, I opted to take a more measured approach to my initial exploration of b
 
 ## Starting with SmartThings
 
-![](/images/smartthings.jpg)
+![Samsung SmartThings hub surrounded by connected smart home devices](/images/smartthings.jpg)
 
 I was pretty happy with the TP-Link switch. It was easy to install and configure through the TP-Link mobile app. We left our setup at that for awhile, until my sister and her husband gave us a spare SmartThings hub and Philip Hue bridge in July 2018. Suddenly, the barrier of entry was about as low as it could go. I set both devices up and picked up a few [Hue bulbs](https://www.amazon.com/Philips-Hue-Equivalent-Compatible-Assistant/dp/B073SSK6P8?ref_=bl_dp_s_web_18011227011) on Prime Day to get started. Quickly, I was hooked, as I really started to grasp the potential of the smart home with a hub in place to tie it all together. For example, I could make SmartThings aware of our presence, so that different lighting automations were used depending on who was at home. We quickly added a few more lights to our setup, were able to integrate our existing TP-Link switch, and added several [Google Home Mini](https://store.google.com/us/product/google_home_mini?hl=en-US) devices for voice control. I was frequently thinking of new ideas for automation, and very excited about the potential.
 
@@ -31,7 +31,7 @@ The biggest limitation of all was the SmartThings cloud platform. Early on, I di
 
 ## Home Assistant: Better, Faster, Stronger
 
-![](/images/hass.png)
+![Home Assistant banner logo](/images/hass.png)
 
 Enter [Home Assistant](https://www.home-assistant.io/). I had heard about it for a few months and saw a few recommendations for it online, but I wasn't keen on trying to start over from scratch again. However, I received a Raspberry Pi for Christmas, with the original intention of using it to integrate our Chromecast devices with SmartThings. With the ongoing SmartThings issues, though, I took the plunge on Home Assistant (after also researching the competing [OpenHAB](https://www.openhab.org/) and [Domoticz](http://www.domoticz.com/)). I set it up in late December, and it took surprisingly little time to move all of my main devices and automations over. Over the next few months, I finished moving all of my devices over, and have far surpassed what I ever had in SmartThings. I honestly regret not making the move sooner.
 

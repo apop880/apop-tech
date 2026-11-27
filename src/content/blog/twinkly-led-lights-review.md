@@ -11,7 +11,7 @@ coverAlt: "Twinkly Logo"
 hideCover: true
 ---
 
-<div class="video-embed"><iframe src="https://www.youtube.com/embed/egssePFdvWg" title="Embedded YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/egssePFdvWg" title="Twinkly LED Christmas tree lights demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
 With the holidays once again upon us, it was getting close to the time to get our Christmas tree out of storage, assembled, and decorated. There was just one problem: We had a nine-foot tree, but we moved this year and our new house doesn't have ceilings tall enough for it to fit.
 

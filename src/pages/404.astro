@@ -3,7 +3,7 @@ import PageHeading from '../components/PageHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Page not found" description="The page you requested could not be found.">
+<BaseLayout title="Page not found" description="The page you requested could not be found." noindex={true}>
   <PageHeading title="That page isn’t here." description="The address may have changed, or the page may have moved." />
   <div class="page-content">
     <div class="wrap">

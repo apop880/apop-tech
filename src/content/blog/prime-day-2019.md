@@ -11,7 +11,7 @@ hideCover: false
 Updated 7/16:
 -------------
 
-![](/images/primeday.jpg)
+![Amazon Prime Day July 15–16 banner](/images/primeday.jpg)
 
 Did anyone else end up scoring some deals on Prime Day? It ended up being a pretty quiet event for me, but I did pick up a couple of items and have a few more to highlight in case anyone's still looking for last minute deals.
 

@@ -55,17 +55,17 @@ I created a file called `svelte_template.html` and populated it with the followi
     <meta name="author" content="">
     {% endblock %}
     {% block head_css %}
-    <link href="\{{url_for('static',filename='bundle.css')}}?u=\{{ last_updated }}" rel="stylesheet" />
-    <link href="\{{url_for('static',filename='global.css')}}?u=\{{ last_updated }}" rel="stylesheet" />
+    <link href="{{url_for('static',filename='bundle.css')}}?u={{ last_updated }}" rel="stylesheet" />
+    <link href="{{url_for('static',filename='global.css')}}?u={{ last_updated }}" rel="stylesheet" />
     {% endblock %}
     {% block head_js %}
     <script src="https://code.iconify.design/1/1.0.7/iconify.min.js"></script>
     <link rel="preconnect" href="https://fonts.gstatic.com">
 	<link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
     {% if extra_data != None %}
-    <script id="data" type="application/json">\{{ extra_data | safe }}</script>
+    <script id="data" type="application/json">{{ extra_data | safe }}</script>
     {% endif %}
-    <script defer src="\{{url_for('static',filename='bundle.js')}}?u=\{{ last_updated }}" id="svelte" data-component=\{{ component }} data-title="\{{ title }}"></script>
+    <script defer src="{{url_for('static',filename='bundle.js')}}?u={{ last_updated }}" id="svelte" data-component={{ component }} data-title="{{ title }}"></script>
     {% endblock %}
 
 </head>
@@ -77,7 +77,7 @@ I created a file called `svelte_template.html` and populated it with the followi
             <ul class="nav">
                 <li>
                 <a href="/">
-                    <img src="\{{url_for('static',filename='logo.png')}}" class="nav-logo">
+                    <img src="{{url_for('static',filename='logo.png')}}" class="nav-logo">
                 </a>
                 </li>
                 {% include '/navbar_menu.html' %}
@@ -95,13 +95,13 @@ I created a file called `svelte_template.html` and populated it with the followi
 Let's focus on a couple lines of this code:
 
 ```html
-<link href="\{{url_for('static',filename='bundle.css')}}?u=\{{ last_updated }}" rel="stylesheet" />
+<link href="{{url_for('static',filename='bundle.css')}}?u={{ last_updated }}" rel="stylesheet" />
 ```
 
 This line imports the bundled CSS that Svelte generates.
 
 ```html
-<script defer src="\{{url_for('static',filename='bundle.js')}}?u=\{{ last_updated }}" id="svelte" data-component=\{{ component }} data-title="\{{ title }}"></script>
+<script defer src="{{url_for('static',filename='bundle.js')}}?u={{ last_updated }}" id="svelte" data-component={{ component }} data-title="{{ title }}"></script>
 ```
 
 This line imports the bundled JavaScript that Svelte generates. Note that both of these bundle filenames have a dynamic URL parameter that I've configured Flask to pass to the template. This parameter represents the date/time the static content folder was updated, ensuring that cache-busting will properly occur when new changes to the frontend are pushed to the server.
@@ -116,7 +116,7 @@ I included the other portions of the body to provide context. This div is where 
 
 ```html
 {% if extra_data != None %}
-    <script id="data" type="application/json">\{{ extra_data | safe }}</script>
+    <script id="data" type="application/json">{{ extra_data | safe }}</script>
 {% endif %}
 ```
 

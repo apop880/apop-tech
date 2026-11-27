@@ -1,5 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "src/**/*", "astro.config.mjs"],
-  "exclude": ["dist", "node_modules", "exported", "strapi-export-complete", "strapi-export-login"]
+  "exclude": ["dist", "node_modules"]
 }

@@ -11,7 +11,7 @@ coverAlt: "Jeff Goldblum"
 hideCover: true
 ---
 
-![](/images/goldblum-quote.jpg)
+![Jeff Goldblum in Jurassic Park: "Your scientists were so preoccupied with whether or not they could... they didn't stop to think if they should."](/images/goldblum-quote.jpg)
 
 A couple of weeks ago, I saw an [article](https://www.engadget.com/2019/07/18/pampers-lumi-smart-diapers/) announcing Pampers was making a foray into "smart diapers." My first thought: "Why?" As a new parent, I really can't picture smart diapers making my life easier. Who wants to try and keep track of diaper sensors? Furthermore, it's already pretty easy to tell if a diaper is wet or not. It's 2019, though, the smart tech industry is growing, and every manufacturer wants to try and get their piece of the pie. As a result, we end up with sentences like this:
 
@@ -40,7 +40,7 @@ Let's stick with the kitchen appliance thread here. If the microwave wasn't up y
 
 Or, perhaps not, since all but the cheapest coffee makers support setting a brew timer. Most of the time, if I'm making coffee, it's on a weekday and at the same time of day. The timer on our coffee maker is set-it-and-forget-it for the most part, other than adjusting the clock for Daylight Saving Time. But look, it comes with a really advanced looking app!
 
-![](/images/coffee.jpg)
+![BrewGenie smart coffee maker next to its mobile app showing brew timer settings](/images/coffee.jpg)
 
 
 Save your money and spring for this \$30 programmable coffee maker instead. At least the [Griffin Connected Toaster](https://www.cnet.com/reviews/griffin-technology-connected-toaster-preview/) doesn't appear to be an available product anymore.
@@ -51,7 +51,7 @@ Toilet
 
 ["Kohler's smart toilet promises a 'fully-immersive experience'" - Engadget](https://www.theverge.com/2019/1/6/18170575/kohler-konnect-bathroom-smart-gadgets-numi-intelligent-toilet-ces-2019)
 
-Can we rephrase that, perhaps? When I use the toilet, one thing I'm definitely **not** looking for is a "fully-immersive experience." I don't need fancy lighting, and I don't need to talk to my toilet with voice commands. Let's just pretend this idea never happened. Or, I guess if you literally want to flush money down the toilet, you could drop \*seven thousand dollars\* for one of these bad boys.
+Can we rephrase that, perhaps? When I use the toilet, one thing I'm definitely **not** looking for is a "fully-immersive experience." I don't need fancy lighting, and I don't need to talk to my toilet with voice commands. Let's just pretend this idea never happened. Or, I guess if you literally want to flush money down the toilet, you could drop *seven thousand dollars* for one of these bad boys.
 
 **Honorable mention:** Kohler also makes smart mirrors, showers, and tubs, in case you still have any money left to complete the ensemble after buying the toilet.
 
@@ -66,7 +66,7 @@ Somehow, humanity has survived for millennia without smart water bottles, even t
 
 Otherwise, there's always this guy:
 
-![](/images/h2o.jpg)
+![The Waterboy meme: "Sounds like he just needed some high quality H2O"](/images/h2o.jpg)
 
 
 Anything that randomly includes Bluetooth

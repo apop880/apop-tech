@@ -34,7 +34,7 @@ major players in this space.
 
 ### Smart Speakers/Smart Displays
 
-![](/images/google_assistant.png)
+![Google Assistant logo](/images/google_assistant.png)
 
 **Category Leaders:** [Google Home (Google Assistant)](https://store.google.com/us/product/google_home?hl=en-US), [Amazon Echo (Alexa)](https://www.amazon.com/all-new-amazon-echo-speaker-with-wifi-alexa-dark-charcoal/dp/B06XCM9LJ4)
 
@@ -226,7 +226,7 @@ new smart home devices, versus a corporate owned device that is not updated as
 quickly and is not as community driven.
 
 
-In addition to being free and community driven, these open source software hubs offer a great deal of flexibility. You can pick the hardware you want to run the software on, and the overhead is pretty low for a basic system. As a starting point, a [Raspberry Pi](https://www.raspberrypi.org/products/) single-board computer or an old system you have lying around will work just fine. Eventually, you may need to upgrade to a more powerful computer if you have a substantial number of devices or want to add other functionality (video recording/streaming from cameras in particular is very demanding). However, I can attest that my current system ran without issue on a Raspberry Pi 3 for 18 months, before I upgraded to a more powerful server to do other things in addition to Home Assistant. [Part three of this series covers computer hardware selection for Home Assistant in more detail.](https://apop.tech/posts/picking-a-computer-for-home-assistant/)
+In addition to being free and community driven, these open source software hubs offer a great deal of flexibility. You can pick the hardware you want to run the software on, and the overhead is pretty low for a basic system. As a starting point, a [Raspberry Pi](https://www.raspberrypi.org/products/) single-board computer or an old system you have lying around will work just fine. Eventually, you may need to upgrade to a more powerful computer if you have a substantial number of devices or want to add other functionality (video recording/streaming from cameras in particular is very demanding). However, I can attest that my current system ran without issue on a Raspberry Pi 3 for 18 months, before I upgraded to a more powerful server to do other things in addition to Home Assistant. [Part three of this series covers computer hardware selection for Home Assistant in more detail.](/posts/picking-a-computer-for-home-assistant/)
 
 
 There are also many options to customize your setup, both in
@@ -292,7 +292,7 @@ here and now, Wi-Fi is not your best option.
 
 Security is also a concern, as a Wi-Fi device has potential exposure to the internet and is at risk of security breaches. There have been numerous examples of insecure Wi-Fi devices opening a door to someone's home network.
 
-The one exception I'd make for Wi-Fi devices is in the case of the [DIY creations](https://apop.tech/posts/diy) I briefly touched on above. I've gotten into the DIY side of smart home hardware much more since early 2020. Development boards for creating Wi-Fi smart home devices are all going to be Wi-Fi based. I've also bought some consumer Wi-Fi devices that were able to be flashed, in order to remove the default firmware and the cloud-based control, and replace with more secure firmware that only works on the local network. From a security standpoint, I'm comfortable with those devices, and as an added benefit, they also tend to be more cost-effective than some of the other options below. Custom firmware also opens up a lot of interesting possibilities, such as enabling the use of smart switches to control smart bulbs, or allowing other actions to be taken in the house if a switch is double-tapped (there are many other possibilities that I intend to cover in future posts). However, there is definitely a higher barrier to entry, and you need a high-performing home network to support the added devices. Therefore, if you're reading this from a smart home beginner's perspective, I'd generally advise steering clear of Wi-Fi where you can.
+The one exception I'd make for Wi-Fi devices is in the case of the [DIY creations](/posts/diy/) I briefly touched on above. I've gotten into the DIY side of smart home hardware much more since early 2020. Development boards for creating Wi-Fi smart home devices are all going to be Wi-Fi based. I've also bought some consumer Wi-Fi devices that were able to be flashed, in order to remove the default firmware and the cloud-based control, and replace with more secure firmware that only works on the local network. From a security standpoint, I'm comfortable with those devices, and as an added benefit, they also tend to be more cost-effective than some of the other options below. Custom firmware also opens up a lot of interesting possibilities, such as enabling the use of smart switches to control smart bulbs, or allowing other actions to be taken in the house if a switch is double-tapped (there are many other possibilities that I intend to cover in future posts). However, there is definitely a higher barrier to entry, and you need a high-performing home network to support the added devices. Therefore, if you're reading this from a smart home beginner's perspective, I'd generally advise steering clear of Wi-Fi where you can.
 
 
 ### Z-Wave and Zigbee

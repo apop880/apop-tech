@@ -6,7 +6,6 @@ import PostList from '../../components/PostList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, getPublishedPosts, monthGroups, postsPerPage, tagName, tagIsSinglePage, type BlogPost } from '../../lib/content';
 import tags from '../../data/tags.json';
-import legacyTagPageCounts from '../../data/legacy-tag-page-counts.json';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -23,10 +22,9 @@ export async function getStaticPaths() {
   for (const tag of tags) {
     const slug = tag.slug;
     const tagged = posts.filter((post) => post.data.tags.includes(slug));
+    if (tagged.length === 0) continue;
     const single = tagIsSinglePage(slug);
-    const currentPageCount = single ? 1 : Math.ceil(tagged.length / postsPerPage);
-    const legacyPageCount = (legacyTagPageCounts as Record<string, number>)[slug] ?? 0;
-    const pageCount = Math.max(currentPageCount, legacyPageCount, 1);
+    const pageCount = single ? 1 : Math.ceil(tagged.length / postsPerPage);
     add(slug, {
       kind: 'tag',
       title: `Posts tagged ${tagName(slug)}`,
@@ -80,7 +78,10 @@ export async function getStaticPaths() {
 
 const route = Astro.props as Record<string, any>;
 const allPosts = await getPublishedPosts();
-const usedTags = [...tags].sort((a, b) => a.name.localeCompare(b.name));
+const usedTagSlugs = new Set(allPosts.flatMap((post) => post.data.tags));
+const usedTags = tags
+  .filter((tag) => usedTagSlugs.has(tag.slug))
+  .sort((a, b) => a.name.localeCompare(b.name));
 const archiveMonths = monthGroups(allPosts);
 let Content: any;
 let related: BlogPost[] = [];
@@ -107,7 +108,16 @@ const previous = route.page > 0
 ---
 
 {isPost && post ? (
-  <BaseLayout title={post.data.title} description={post.data.description} canonical={post.data.canonicalURL} type="article" image={post.data.coverUrl}>
+  <BaseLayout
+    title={post.data.title}
+    description={post.data.description}
+    canonical={post.data.canonicalURL}
+    type="article"
+    image={post.data.coverUrl}
+    imageAlt={post.data.coverAlt}
+    publishedTime={post.data.pubDate.toISOString()}
+    modifiedTime={post.data.updatedDate?.toISOString()}
+  >
     <article>
       <header class="article-band">
         <div class="wrap">
@@ -172,7 +182,7 @@ const previous = route.page > 0
             <ul>{usedTags.map((tag) => <li><a href={`/posts/${tag.slug}/`}>{tag.name}</a></li>)}</ul>
           </section>
           <section>
-            <h2>Archive</h2>
+            <h2>By month</h2>
             <ul>{archiveMonths.map((month) => <li><a href={`/posts/${month.key}/`}>{month.label}</a></li>)}</ul>
           </section>
         </aside>

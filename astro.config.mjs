@@ -5,5 +5,9 @@ export default defineConfig({
   site: 'https://apop.tech',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => page !== 'https://apop.tech/success/',
+    }),
+  ],
 });

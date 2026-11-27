@@ -9,7 +9,11 @@ interface Props {
   description?: string;
   canonical?: string;
   image?: string;
+  imageAlt?: string;
   type?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 const {
@@ -17,7 +21,11 @@ const {
   description = site.description,
   canonical,
   image = '/images/alex2.jpg',
+  imageAlt,
   type = 'website',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
 const pageTitle = title === site.name ? `${site.name} — Software, data & home automation` : `${title} | ${site.name}`;
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.origin).toString();
@@ -31,6 +39,7 @@ const imageUrl = new URL(image, site.origin).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#14344a" />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -44,6 +53,9 @@ const imageUrl = new URL(image, site.origin).toString();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={imageUrl} />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {type === 'article' && publishedTime && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <title>{pageTitle}</title>
     {import.meta.env.PROD && analytics.umamiWebsiteId && (

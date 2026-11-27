@@ -34,7 +34,7 @@ The site is a working practitioner's field notes, not a content farm: the same p
 
 - Astro static site (`output: 'static'`) deployed to Netlify; Node.js 24.22.1 LTS and npm 12.2.1 are pinned in `.nvmrc`, `package.json`, and `netlify.toml`.
 - Blog entries are an Astro content collection in `src/content/blog/`; the filename is the canonical slug and existing `/posts/{slug}/` URLs must be preserved.
-- `/posts/` also generates topic, month, and pagination routes. `src/data/legacy-tag-page-counts.json` preserves two empty legacy tag-page URLs; they must not be removed without checking redirects.
+- `/posts/` also generates topic, month, and pagination routes. Legacy empty tag URLs (`/posts/elder-js/`, `/posts/home-assistant/1/`, `/posts/web-development/1/`) are preserved via non-forced 301 redirects in `netlify.toml`.
 - Structured page data lives in `src/data/` (résumé, tags) and is read at build time, not fetched at runtime.
 - Site pages: home, writing archive, article pages, résumé, contact, success, privacy, and 404.
 - The contact form uses Netlify Forms; its form name and hidden `form-name` field must stay aligned with the Netlify configuration.
@@ -51,7 +51,7 @@ The site is a working practitioner's field notes, not a content farm: the same p
 
 ## Evidence on Hand
 
-- 23 published posts in `src/content/blog/` (22 migrated from the CMS plus one Markdown-only post), with real dates, descriptions, tags, and cover images.
+- 24 published posts in `src/content/blog/` (22 migrated from the CMS, one Markdown-only post, and `is-this-thing-on.md`), with real dates, descriptions, tags, and cover images.
 - A real portrait at `public/images/alex2.jpg` and post imagery under `public/uploads/` and `src/content/blog/_assets/`.
 - Historical employment, education, skills, and recognition data in `src/data/resume.json`; topic names in `src/data/tags.json`.
 - No testimonials, client logos, case studies, press mentions, traffic figures, or performance benchmarks exist. Future work must not fabricate them.

@@ -6,7 +6,10 @@ import { getPublishedPosts, monthGroups } from '../../lib/content';
 import tags from '../../data/tags.json';
 
 const posts = await getPublishedPosts();
-const topicTags = [...tags].sort((a, b) => a.name.localeCompare(b.name));
+const usedTagSlugs = new Set(posts.flatMap((post) => post.data.tags));
+const topicTags = tags
+  .filter((tag) => usedTagSlugs.has(tag.slug))
+  .sort((a, b) => a.name.localeCompare(b.name));
 const months = monthGroups(posts);
 ---
 

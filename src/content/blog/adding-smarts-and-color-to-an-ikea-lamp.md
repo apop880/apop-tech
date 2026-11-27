@@ -14,7 +14,7 @@ coverAlt: "Owl Multicolored Lamp"
 hideCover: true
 ---
 
-<div class="video-embed"><iframe src="https://www.youtube.com/embed/rjK-yhxwPvY" title="Embedded YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/rjK-yhxwPvY" title="IKEA SOLBO smart owl lamp demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
 When it comes to the smart home, my number one priority is functionality. When I'm deciding what devices to buy and what projects to tackle, I tend to prioritize the ones that will legitimately make life easier.
 
