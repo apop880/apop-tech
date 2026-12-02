@@ -157,11 +157,11 @@ A warm print palette: cream stock, harbor blue, brick red, and a single wheat ye
 
 The page is a stack of full-bleed horizontal bands. A band owns its background color edge to edge; content inside is constrained by the 78rem measure (`width: min(calc(100% - 3rem), 78rem)`), tightening to a 2rem gutter below 640px. Reading surfaces narrow further: 42rem for article prose, 56rem for the résumé, 64rem for contact.
 
-Archive and list layouts are columnar and fixed: the home log is a 9.5rem right-aligned date gutter (4.4rem below 640px) closed by a continuous 2px harbor rule that hangs from the masthead, with brick year numerals in the gutter and entries to its right; post rows are a 7.2rem date column, a flexible summary, and a 7.5rem thumbnail; résumé skill rows use a 13rem term column. Dates and years are tabular so columns align without measurement.
+Archive and list layouts are columnar and fixed: the home log is a 9.5rem right-aligned date gutter (4.4rem below 640px) closed by a continuous 2px harbor rule that hangs from the masthead, with brick year numerals in the gutter and entries to its right; post rows are a 7.2rem date column, a flexible summary, and a 7.5rem thumbnail; résumé skill rows use a 13rem term column; related-post links end in a 5.75rem right-aligned date column (short month, day, and year: "Aug 30, 2021") that holds the title's first baseline. Dates and years are tabular so columns align without measurement.
 
 Vertical rhythm comes from section padding rather than card margins: page content uses clamp(3rem, 7vw, 5rem) top and clamp(4rem, 9vw, 7rem) bottom; bands use clamp(2.25rem, 4.5vw, 3.4rem) to clamp(3.5rem, 7vw, 5.5rem). Gaps are fluid, typically clamp(2rem, 5vw, 5rem).
 
-Responsive behavior collapses at 900px (about, footer to two columns, related, contact), 850px (archive aside to a two-column block), 720px (desktop nav to the details menu; thumbnails drop), and 640px (gutter, display sizes, the home masthead's portrait moving beside the deck, the log gutter narrowing and tags dropping under titles, résumé rows).
+Responsive behavior collapses at 900px (about, footer to two columns, related, contact), 850px (archive aside to a two-column block; home-log tags dropping under titles), 720px (desktop nav to the details menu; thumbnails drop), and 640px (gutter, display sizes, the home masthead's portrait moving beside the deck, the log gutter narrowing, résumé rows and recognition dates stacking).
 
 ### Named Rules
 **The Band Stack Rule.** Structure comes from full-bleed color bands and ruled lists. Do not rebuild a section as a floating card on a neutral canvas.
@@ -218,7 +218,7 @@ A quiet colophon, not a call to action. Press-ink ground under a 4px brick rule;
 A grayscale portrait at a 5/7 aspect ratio, object-position center, with a 1px chalk border and a wheat block offset 0.6rem behind it. It is 8rem wide at the right of the home masthead, with no caption, and drops to 4.5rem beside the deck below 640px.
 
 ### Signature: Home Logbook
-The newest eight posts as one dated log. The date gutter carries brick year numerals and short harbor dates ("Mar 29") in tabular Archivo; each year opens with a 2px harbor rule across the entry column. The newest entry is set as a headline with its serif description and tags; every other entry is one line with its existing tags sitting directly beside the title on the same baseline (tags drop under the title below 640px). The log ends with an "All N posts" link under a wheat underline.
+The newest eight posts as one dated log. The date gutter carries brick year numerals and short harbor dates ("Mar 29") in tabular Archivo; each year opens with a 2px harbor rule across the entry column. The newest entry is set as a headline with its serif description and tags; every other entry is one line with its existing tags sitting directly beside the title on the same baseline (tags drop under every title below 850px, so no row wraps on its own). The log ends with an "All N posts" link under a wheat underline.
 
 ### Signature: Article Cover
 Cover images span up to 52rem with a maximum height of 21rem so opening prose starts inside the first viewport, framed by a 1px harbor border and the 0.8rem wheat registration block. Inside prose, images are full-measure; figures carry a 0.8rem sans caption in field gray.

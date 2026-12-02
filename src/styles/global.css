@@ -1004,10 +1004,12 @@ button, input, select, textarea { font: inherit; }
 
 .related-list li { border-bottom: 1px solid rgb(20 52 74 / 0.25); }
 
+/* Fixed date column (DESIGN.md, Fixed Column Rule): the date never floats
+   to wherever a wrapped title happens to end. */
 .related-list a {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.75rem;
   align-items: baseline;
-  justify-content: space-between;
   gap: 1rem;
   padding: 1rem 0;
   color: var(--harbor);
@@ -1017,9 +1019,12 @@ button, input, select, textarea { font: inherit; }
   text-decoration: none;
 }
 
+.related-list a span { text-wrap: balance; }
+
 .related-list time {
-  flex: none;
   color: var(--harbor);
+  text-align: right;
+  white-space: nowrap;
   font-size: 0.72rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -1490,6 +1495,14 @@ button, input, select, textarea { font: inherit; }
   }
 
   .archive-aside section + section { margin-top: 0; }
+
+  /* Below this width some titles leave no room for their tags, so tags would
+     sit beside some titles and wrap under others. Drop them under every title. */
+  .log-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1644,12 +1657,7 @@ button, input, select, textarea { font: inherit; }
   .log-year,
   .log-date { padding-right: 0.8rem; }
   .log-date { font-size: 0.76rem; }
-  .log-body {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-    padding-left: 1rem;
-  }
+  .log-body { padding-left: 1rem; }
   .log-empty,
   .log-more { padding-left: calc(var(--log-gutter) + 1rem); }
 
@@ -1662,9 +1670,9 @@ button, input, select, textarea { font: inherit; }
     align-items: flex-start;
   }
 
-  .related-list a {
-    flex-wrap: wrap;
-    gap: 0.15rem 1rem;
+  .recognition-list li {
+    display: grid;
+    gap: 0.2rem;
   }
 
   .archive-aside { grid-template-columns: 1fr 1fr; }

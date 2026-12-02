@@ -152,7 +152,7 @@ const previous = route.page > 0
                 <li>
                   <a href={`/posts/${item.id}/`}>
                     <span>{item.data.title}</span>
-                    <time datetime={item.data.pubDate.toISOString()}>{formatDate(item.data.pubDate, { year: undefined })}</time>
+                    <time datetime={item.data.pubDate.toISOString()}>{formatDate(item.data.pubDate, { month: 'short' })}</time>
                   </a>
                 </li>
               ))}
