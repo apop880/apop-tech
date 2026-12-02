@@ -1,0 +1,338 @@
+---
+---
+
+<dialog class="image-lightbox" aria-label="Image viewer" data-lightbox>
+  <div class="lightbox-shell" data-lightbox-backdrop>
+    <div class="lightbox-bar">
+      <div class="lightbox-status">
+        <span class="lightbox-counter" data-lightbox-counter hidden></span>
+      </div>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-btn" data-lightbox-prev aria-label="Previous image" hidden>Prev</button>
+        <button type="button" class="lightbox-btn" data-lightbox-next aria-label="Next image" hidden>Next</button>
+        <button type="button" class="lightbox-btn" data-lightbox-zoom aria-pressed="false">Zoom in</button>
+        <button type="button" class="lightbox-btn lightbox-btn--close" data-lightbox-close>Close</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" data-lightbox-stage>
+      <figure class="lightbox-figure" data-lightbox-backdrop>
+        <div class="lightbox-frame" data-lightbox-frame>
+          <img class="lightbox-img" data-lightbox-img alt="" decoding="async" draggable="false" />
+        </div>
+      </figure>
+    </div>
+    <p class="lightbox-caption" data-lightbox-caption hidden></p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const prose = document.querySelector<HTMLElement>('article .prose');
+
+  if (dialog && prose) {
+    const imgEl = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const stageEl = dialog.querySelector<HTMLElement>('[data-lightbox-stage]');
+    const frameEl = dialog.querySelector<HTMLElement>('[data-lightbox-frame]');
+    const captionEl = dialog.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const counterEl = dialog.querySelector<HTMLElement>('[data-lightbox-counter]');
+    const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+    const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+    const zoomBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-zoom]');
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+    if (imgEl && stageEl && frameEl && captionEl && counterEl && prevBtn && nextBtn && zoomBtn && closeBtn) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      interface GalleryItem {
+        img: HTMLImageElement;
+        trigger: HTMLButtonElement;
+        caption: string;
+      }
+
+      const createExpandIcon = (): SVGSVGElement => {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 16 16');
+        svg.setAttribute('width', '13');
+        svg.setAttribute('height', '13');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.75');
+        svg.setAttribute('stroke-linecap', 'square');
+        svg.setAttribute('stroke-linejoin', 'miter');
+        svg.setAttribute('aria-hidden', 'true');
+
+        for (const d of ['M9.5 2.5H13.5V6.5', 'M13.5 2.5L9 7', 'M6.5 13.5H2.5V9.5', 'M2.5 13.5L7 9']) {
+          const path = document.createElementNS(SVG_NS, 'path');
+          path.setAttribute('d', d);
+          svg.appendChild(path);
+        }
+
+        return svg;
+      };
+
+      const items: GalleryItem[] = [];
+      const candidateImages = Array.from(prose.querySelectorAll<HTMLImageElement>('img'));
+
+      for (const img of candidateImages) {
+        if (img.closest('a') || img.hasAttribute('data-no-zoom') || img.closest('.prose-zoom-trigger')) continue;
+        if (img.complete && img.naturalWidth > 0 && img.naturalWidth < 120 && img.naturalHeight < 120) continue;
+
+        const figure = img.closest('figure');
+        const figcaptionText = figure?.querySelector('figcaption')?.textContent?.trim() ?? '';
+        const altText = img.getAttribute('alt')?.trim() ?? '';
+        const caption = figcaptionText || altText;
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'prose-zoom-trigger';
+        trigger.setAttribute('aria-label', caption ? `Enlarge image: ${caption}` : 'Enlarge image');
+
+        const mark = document.createElement('span');
+        mark.className = 'prose-zoom-mark';
+        mark.setAttribute('aria-hidden', 'true');
+        mark.appendChild(createExpandIcon());
+
+        const parent = img.parentNode;
+        if (!parent) continue;
+        parent.insertBefore(trigger, img);
+        trigger.appendChild(img);
+        trigger.appendChild(mark);
+
+        const index = items.length;
+        items.push({ img, trigger, caption });
+        trigger.addEventListener('click', () => openAt(index, trigger));
+      }
+
+      let currentIndex = 0;
+      let isZoomed = false;
+      let openerTrigger: HTMLButtonElement | null = null;
+      let closeTimer: number | undefined;
+
+      // Drag-to-pan state for desktop mouse/pen when zoomed
+      let isPointerDown = false;
+      let isDragging = false;
+      let suppressNextClick = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragScrollLeft = 0;
+      let dragScrollTop = 0;
+
+      const setZoomed = (nextZoom: boolean, focal?: { ratioX: number; ratioY: number }) => {
+        const currentItem = items[currentIndex];
+        if (!currentItem) return;
+
+        if (!nextZoom) {
+          isZoomed = false;
+          dialog.classList.remove('is-zoomed');
+          imgEl.style.removeProperty('width');
+          zoomBtn.textContent = 'Zoom in';
+          zoomBtn.setAttribute('aria-pressed', 'false');
+          stageEl.scrollLeft = 0;
+          stageEl.scrollTop = 0;
+          return;
+        }
+
+        const fitRect = imgEl.getBoundingClientRect();
+        const naturalW = imgEl.naturalWidth || currentItem.img.naturalWidth || fitRect.width;
+        if (!naturalW || !fitRect.width) return;
+
+        const targetW = Math.round(
+          Math.min(
+            Math.max(naturalW, fitRect.width * 1.5),
+            Math.max(naturalW * 1.75, fitRect.width * 2),
+          ),
+        );
+
+        isZoomed = true;
+        dialog.classList.add('is-zoomed');
+        imgEl.style.width = `${targetW}px`;
+        zoomBtn.textContent = 'Fit';
+        zoomBtn.setAttribute('aria-pressed', 'true');
+
+        window.requestAnimationFrame(() => {
+          const rx = focal ? focal.ratioX : 0.5;
+          const ry = focal ? focal.ratioY : 0.5;
+          const maxLeft = Math.max(0, stageEl.scrollWidth - stageEl.clientWidth);
+          const maxTop = Math.max(0, stageEl.scrollHeight - stageEl.clientHeight);
+          stageEl.scrollLeft = Math.round(maxLeft * rx);
+          stageEl.scrollTop = Math.round(maxTop * ry);
+        });
+      };
+
+      const renderItem = (index: number) => {
+        const item = items[index];
+        if (!item) return;
+
+        currentIndex = index;
+        setZoomed(false);
+
+        const src = item.img.currentSrc || item.img.src;
+        imgEl.src = src;
+        imgEl.alt = item.img.alt || '';
+
+        if (item.caption) {
+          captionEl.textContent = item.caption;
+          captionEl.hidden = false;
+        } else {
+          captionEl.textContent = '';
+          captionEl.hidden = true;
+        }
+
+        const hasMultiple = items.length > 1;
+        counterEl.hidden = !hasMultiple;
+        prevBtn.hidden = !hasMultiple;
+        nextBtn.hidden = !hasMultiple;
+
+        if (hasMultiple) {
+          counterEl.textContent = `${index + 1} / ${items.length}`;
+        }
+      };
+
+      const openAt = (index: number, trigger: HTMLButtonElement) => {
+        window.clearTimeout(closeTimer);
+        openerTrigger = trigger;
+        renderItem(index);
+
+        dialog.classList.remove('is-closing');
+        document.documentElement.classList.add('is-lightbox-open');
+        if (!dialog.open) dialog.showModal();
+
+        window.requestAnimationFrame(() => {
+          dialog.classList.add('is-open');
+          closeBtn.focus({ preventScroll: true });
+        });
+      };
+
+      const finishClose = () => {
+        dialog.classList.remove('is-open', 'is-closing', 'is-zoomed');
+        imgEl.style.removeProperty('width');
+        isZoomed = false;
+        document.documentElement.classList.remove('is-lightbox-open');
+        if (dialog.open) dialog.close();
+        openerTrigger?.focus();
+        openerTrigger = null;
+      };
+
+      const close = () => {
+        if (!dialog.open || dialog.classList.contains('is-closing')) return;
+
+        if (reduceMotion.matches) {
+          finishClose();
+          return;
+        }
+
+        dialog.classList.remove('is-open');
+        dialog.classList.add('is-closing');
+        closeTimer = window.setTimeout(finishClose, 150);
+      };
+
+      const step = (delta: number) => {
+        if (items.length <= 1) return;
+        const nextIndex = (currentIndex + delta + items.length) % items.length;
+        renderItem(nextIndex);
+      };
+
+      closeBtn.addEventListener('click', close);
+      prevBtn.addEventListener('click', () => step(-1));
+      nextBtn.addEventListener('click', () => step(1));
+      zoomBtn.addEventListener('click', () => setZoomed(!isZoomed));
+
+      imgEl.addEventListener('click', (event) => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          return;
+        }
+        if (isZoomed) {
+          setZoomed(false);
+          return;
+        }
+        const rect = imgEl.getBoundingClientRect();
+        const ratioX = rect.width > 0 ? Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)) : 0.5;
+        const ratioY = rect.height > 0 ? Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height)) : 0.5;
+        setZoomed(true, { ratioX, ratioY });
+      });
+
+      stageEl.addEventListener('pointerdown', (event) => {
+        if (!isZoomed || event.pointerType === 'touch' || event.button !== 0) return;
+        if (!(event.target instanceof Node) || !frameEl.contains(event.target)) return;
+
+        isPointerDown = true;
+        isDragging = false;
+        dragStartX = event.clientX;
+        dragStartY = event.clientY;
+        dragScrollLeft = stageEl.scrollLeft;
+        dragScrollTop = stageEl.scrollTop;
+      });
+
+      window.addEventListener('pointermove', (event) => {
+        if (!isPointerDown) return;
+        const dx = event.clientX - dragStartX;
+        const dy = event.clientY - dragStartY;
+        if (!isDragging && Math.hypot(dx, dy) > 5) {
+          isDragging = true;
+          stageEl.classList.add('is-dragging');
+        }
+        if (isDragging) {
+          event.preventDefault();
+          stageEl.scrollLeft = dragScrollLeft - dx;
+          stageEl.scrollTop = dragScrollTop - dy;
+        }
+      });
+
+      const endDrag = () => {
+        if (!isPointerDown) return;
+        if (isDragging) {
+          suppressNextClick = true;
+          window.setTimeout(() => {
+            suppressNextClick = false;
+          }, 0);
+        }
+        isPointerDown = false;
+        isDragging = false;
+        stageEl.classList.remove('is-dragging');
+      };
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      dialog.addEventListener('click', (event) => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          return;
+        }
+        const target = event.target;
+        if (
+          target === dialog ||
+          target === stageEl ||
+          (target instanceof HTMLElement && target.hasAttribute('data-lightbox-backdrop'))
+        ) {
+          close();
+        }
+      });
+
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        close();
+      });
+
+      dialog.addEventListener('keydown', (event) => {
+        if (!dialog.open) return;
+
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          step(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          step(1);
+        } else if (event.key === '+' || event.key === '=') {
+          event.preventDefault();
+          if (!isZoomed) setZoomed(true);
+        } else if (event.key === '-' || event.key === '0') {
+          event.preventDefault();
+          if (isZoomed) setZoomed(false);
+        }
+      });
+    }
+  }
+</script>

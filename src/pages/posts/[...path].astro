@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
+import ImageLightbox from '../../components/ImageLightbox.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import PostList from '../../components/PostList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -161,6 +162,7 @@ const previous = route.page > 0
         </section>
       )}
     </article>
+    <ImageLightbox />
   </BaseLayout>
 ) : (
   <BaseLayout title={route.title} description={route.description ?? route.title}>
