@@ -64,4 +64,4 @@ I had Gemini 4 Neon help build me an editor that would match the look and feel o
 
 ## Writing at the Speed of My Ideas
 
-That's about it, really. I'm now primed to be able to get my ideas out of my brain and onto the web about as quickly as I can with this new workflow, and I'm eager to continue doing so! Feel free to engage over on X with any questions or feedback about the new setup.
+That's about it, really. I'm now primed to be able to get my ideas out of my brain and onto the web about as quickly as I can with this new workflow, and I'm eager to continue doing so! Feel free to engage over on X with any questions or feedback about the new setup. And if you'd like to see the source code of the new design, it's available on [GitHub](https://github.com/apop880/apop-tech).
