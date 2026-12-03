@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-22",
+  "updated_at": "2026-12-02",
   "Location": "Greater Milwaukee, WI",
   "Summary": "Full-stack software engineer and Lead UI Developer with over 15 years of experience spanning healthcare data platforms, business intelligence interfaces, and AI-enabled analytical applications. Combines frontend architecture (React, TypeScript) with backend API development (Python/FastAPI, Node.js), cloud platforms (AWS, Azure), and technical leadership.",
   "Education": [
@@ -16,32 +16,32 @@
     {
       "id": 1,
       "Category": "Frontend & UI",
-      "Skills": "React, TypeScript, Next.js, JavaScript, Svelte, HTML/CSS"
+      "Skills": "React, TypeScript, JavaScript, Next.js, Svelte, HTML/CSS"
     },
     {
       "id": 2,
       "Category": "Backend & APIs",
-      "Skills": "Python, FastAPI, Node.js, C# / .NET, REST APIs, GraphQL, Flask"
+      "Skills": "Python, FastAPI, Node.js, REST APIs, C# / .NET Core"
     },
     {
       "id": 3,
       "Category": "AI & Analytics",
-      "Skills": "AWS AgentCore Gateway, Claude Code, AI Application Development, Qlik Sense Integration, Microsoft Power BI, Tableau"
+      "Skills": "Agentic AI Development, Generative AI, AWS AgentCore Gateway, Claude Code, Qlik Sense, Business Intelligence (BI), Microsoft Power BI, Tableau"
     },
     {
       "id": 4,
       "Category": "Data & Databases",
-      "Skills": "Snowflake, SQL Server (T-SQL / SSIS), PostgreSQL, Oracle SQL, MySQL, Redis, Elasticsearch, ETL / Master Data Management"
+      "Skills": "Snowflake, Data Engineering, SQL, ETL, SQL Server (T-SQL / SSIS), PostgreSQL, Master Data Management, Redis, Elasticsearch, Oracle, MySQL"
     },
     {
       "id": 5,
       "Category": "Cloud & Infrastructure",
-      "Skills": "AWS, Microsoft Azure, Docker, Linux/Unix, Git, Bash, PowerShell, Process Automation"
+      "Skills": "AWS, Process Automation, Microsoft Azure, Docker, Git, Linux/Unix"
     },
     {
       "id": 6,
       "Category": "Domain & Leadership",
-      "Skills": "Technical Leadership, Engineering Management, Healthcare Data & Analytics, HL7 Integration, Software Implementation"
+      "Skills": "Technical Leadership, Engineering Management, Healthcare Data & Analytics, HL7"
     }
   ],
   "Recognition": [
