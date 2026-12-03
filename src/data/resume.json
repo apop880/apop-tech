@@ -26,12 +26,12 @@
     {
       "id": 3,
       "Category": "AI & Analytics",
-      "Skills": "Agentic AI Development, Generative AI, AWS AgentCore Gateway, Claude Code, Qlik Sense, Business Intelligence (BI), Microsoft Power BI, Tableau"
+      "Skills": "Agentic AI Development, Generative AI, AWS AgentCore Gateway, Claude Code, Qlik Sense, Microsoft Power BI, Tableau"
     },
     {
       "id": 4,
       "Category": "Data & Databases",
-      "Skills": "Snowflake, Data Engineering, SQL, ETL, SQL Server (T-SQL / SSIS), PostgreSQL, Master Data Management, Redis, Elasticsearch, Oracle, MySQL"
+      "Skills": "Snowflake, DynamoDB, Data Engineering, SQL, ETL, SQL Server (T-SQL / SSIS), PostgreSQL, Master Data Management, Redis, Elasticsearch, Oracle, MySQL"
     },
     {
       "id": 5,
